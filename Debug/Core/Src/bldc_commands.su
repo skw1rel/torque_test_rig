@@ -1,0 +1,7 @@
+../Core/Src/bldc_commands.c:25:6:bldc_init	24	static
+../Core/Src/bldc_commands.c:56:6:bldc_direction	16	static
+../Core/Src/bldc_commands.c:72:6:bldc_speed	32	static
+../Core/Src/bldc_commands.c:82:6:bldc_amplitude	16	static
+../Core/Src/bldc_commands.c:91:6:bldc_start	16	static
+../Core/Src/bldc_commands.c:107:6:bldc_stop	16	static
+../Core/Src/bldc_commands.c:118:6:bldc_update	40	static
