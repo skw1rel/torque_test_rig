@@ -1,0 +1,2 @@
+../Core/Src/current_sense.c:23:6:current_sense_error_check	16	static
+../Core/Src/current_sense.c:30:6:HAL_ADCEx_InjectedConvCpltCallback	16	static

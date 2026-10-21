@@ -1,5 +1,6 @@
 "./Core/Src/adc.o"
 "./Core/Src/bldc_commands.o"
+"./Core/Src/current_sense.o"
 "./Core/Src/gpio.o"
 "./Core/Src/main.o"
 "./Core/Src/stm32g4xx_hal_msp.o"

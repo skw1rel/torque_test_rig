@@ -17,5 +17,16 @@
 #define amplitude_max 0.45f
 #define amplitude_min 0.0f
 
+// Current sense
+#define vref_v            3.3f
+#define r_eq_ohm          2495.0f   /* 4.99k || 4.99k */
+#define sense_ratio_a     9200.0f   /* nominal, trim per channel */
+#define sense_ratio_b     9200.0f
+#define sign              (-1.0f)   /* flip if the polarity reads backwards */
+#define n_offset_samples  512U      /* about 25.6 ms at 20 kHz */
+#define amps_per_count(r) (sign * (vref_v / 4095.0f) / r_eq_ohm * (r))
+#define current_default_reading_a 2048.0f
+#define current_default_reading_b 2048.0f
+
 
 #endif /* INC_CONFIG_H_ */

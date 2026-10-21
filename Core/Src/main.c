@@ -27,6 +27,7 @@
 #include <math.h>
 #include "bldc_commands.h"
 #include "config.h"
+#include "current_sense.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -39,13 +40,13 @@
 //TIM_HandleTypeDef htim1;
 //TIM_HandleTypeDef htim3;
 
-#define VREF_V            3.3f
-#define R_EQ_OHM          2495.0f   /* 4.99k || 4.99k */
-#define SENSE_RATIO_A     9200.0f   /* nominal, trim per channel */
-#define SENSE_RATIO_B     9200.0f
-#define SIGN              (-1.0f)   /* flip if the polarity reads backwards */
-#define N_OFFSET_SAMPLES  512U      /* about 25.6 ms at 20 kHz */
-#define AMPS_PER_COUNT(r) (SIGN * (VREF_V / 4095.0f) / R_EQ_OHM * (r))
+//#define VREF_V            3.3f
+//#define R_EQ_OHM          2495.0f   /* 4.99k || 4.99k */
+//#define SENSE_RATIO_A     9200.0f   /* nominal, trim per channel */
+//#define SENSE_RATIO_B     9200.0f
+//#define SIGN              (-1.0f)   /* flip if the polarity reads backwards */
+//#define N_OFFSET_SAMPLES  512U      /* about 25.6 ms at 20 kHz */
+//#define AMPS_PER_COUNT(r) (SIGN * (VREF_V / 4095.0f) / R_EQ_OHM * (r))
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -56,11 +57,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-volatile uint16_t raw_a, raw_b;
-volatile float    i_a, i_b, i_c;
-volatile uint8_t  offset_done = 0;
-static float      off_a = 2048.0f, off_b = 2048.0f;
-static uint32_t   acc_a, acc_b, acc_n;
+
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -108,12 +105,6 @@ int main(void)
   MX_ADC1_Init();
   MX_ADC2_Init();
   /* USER CODE BEGIN 2 */
-//  bldc_init(&maxon, &htim1, &htim3, TIM_CHANNEL_1, TIM_CHANNEL_2, TIM_CHANNEL_3,
-//        GPIOA, GPIO_PIN_5 | GPIO_PIN_6 | GPIO_PIN_7);
-//  bldc_speed(&maxon, bldc_freq_default);//47.7
-//  bldc_amplitude(&maxon, bldc_amp_default);
-//  bldc_direction(&maxon, BLDC_ANTICLOCKWISE);
-//  bldc_start(&maxon);
   bldc_init(&maxon, &htim1, &htim3, TIM_CHANNEL_1, TIM_CHANNEL_2, TIM_CHANNEL_3,
             GPIOA, GPIO_PIN_5 | GPIO_PIN_6 | GPIO_PIN_7);
   bldc_speed(&maxon, bldc_freq_default);
@@ -130,9 +121,7 @@ int main(void)
   __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_4, 8299);
   HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_4);   /* starts the ADC trigger */
 //HAL_Delay(100);
-  uint32_t t0 = HAL_GetTick();
-  while (!offset_done && (HAL_GetTick() - t0) < 200U) { }
-  if (!offset_done) { bldc_stop(&maxon); Error_Handler(); }
+  current_sense_error_check();
 
   bldc_amplitude(&maxon, bldc_amp_default);
 
@@ -203,26 +192,6 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
     }
 }
 
-void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
-{
-    if (hadc->Instance != ADC2) return;
-
-    raw_a = (uint16_t)HAL_ADCEx_InjectedGetValue(&hadc1, ADC_INJECTED_RANK_1);
-    raw_b = (uint16_t)HAL_ADCEx_InjectedGetValue(&hadc2, ADC_INJECTED_RANK_1);
-
-    if (!offset_done) {
-        acc_a += raw_a; acc_b += raw_b;
-        if (++acc_n >= N_OFFSET_SAMPLES) {
-            off_a = (float)acc_a / (float)acc_n;
-            off_b = (float)acc_b / (float)acc_n;
-            offset_done = 1;
-        }
-    } else {
-        i_a = ((float)raw_a - off_a) * AMPS_PER_COUNT(SENSE_RATIO_A);
-        i_b = ((float)raw_b - off_b) * AMPS_PER_COUNT(SENSE_RATIO_B);
-        i_c = -(i_a + i_b);
-    }
-}
 /* USER CODE END 4 */
 
 /**
