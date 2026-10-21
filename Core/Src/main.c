@@ -20,6 +20,7 @@
 #include "main.h"
 #include "adc.h"
 #include "tim.h"
+#include "usart.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
@@ -28,6 +29,7 @@
 #include "bldc_commands.h"
 #include "config.h"
 #include "current_sense.h"
+#include "uart.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -104,6 +106,7 @@ int main(void)
   MX_TIM3_Init();
   MX_ADC1_Init();
   MX_ADC2_Init();
+  MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
   bldc_init(&maxon, &htim1, &htim3, TIM_CHANNEL_1, TIM_CHANNEL_2, TIM_CHANNEL_3,
             GPIOA, GPIO_PIN_5 | GPIO_PIN_6 | GPIO_PIN_7);
@@ -121,9 +124,12 @@ int main(void)
   __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_4, 8299);
   HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_4);   /* starts the ADC trigger */
 //HAL_Delay(100);
-  current_sense_error_check();
+  current_sense_error_check(&cs);
 
   bldc_amplitude(&maxon, bldc_amp_default);
+
+  // uart init
+  uint32_t last_uart_time = 0;
 
   /* USER CODE END 2 */
 
@@ -131,6 +137,13 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+	    uint32_t current_time = HAL_GetTick(); // timer executes every x ms
+	    if (current_time - last_uart_time >= uart_reading_sampling_period)
+	    {
+	    	last_uart_time = current_time;
+	    	uart_print(cs.raw_a);
+	    	//uart_print_float(cs.i_a);
+	    }
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

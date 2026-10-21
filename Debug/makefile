@@ -61,7 +61,7 @@ main-build: bldc_control.elf secondary-outputs
 
 # Tool invocations
 bldc_control.elf bldc_control.map: $(OBJS) $(USER_OBJS) C:\Users\KW1\Documents\projects\bldc_control\STM32G474RETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "bldc_control.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\KW1\Documents\projects\bldc_control\STM32G474RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="bldc_control.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+	arm-none-eabi-gcc -o "bldc_control.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\KW1\Documents\projects\bldc_control\STM32G474RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="bldc_control.map" -Wl,--gc-sections -static -u_printf_float --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 
