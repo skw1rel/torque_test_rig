@@ -21,8 +21,8 @@ typedef struct {
 
     // Zero-current calibration
     volatile uint8_t offset_done;
-    float off_a;
-    float off_b;
+    float off_a; // offset current A
+    float off_b; //offset current B
 
     // Internal calibration accumulators
     uint32_t acc_a;

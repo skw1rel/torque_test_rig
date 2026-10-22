@@ -47,9 +47,12 @@ void uart_print(int32_t val)
     int len = sprintf(buf, "%ld\r\n", (long)val);
     HAL_UART_Transmit(&huart2, (uint8_t *)buf, len, HAL_MAX_DELAY);
 }
+
 void uart_print_float(float val)
 {
     char buf[32];
-    int len = sprintf(buf, "%f\r\n", val);
+    val = val*1000;
+    val = (uint32_t)val;
+    int len = sprintf(buf, "%ld\r\n", (long)val);
     HAL_UART_Transmit(&huart2, (uint8_t *)buf, len, HAL_MAX_DELAY);
 }

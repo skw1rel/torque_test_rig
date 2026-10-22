@@ -141,8 +141,8 @@ int main(void)
 	    if (current_time - last_uart_time >= uart_reading_sampling_period)
 	    {
 	    	last_uart_time = current_time;
-	    	uart_print(cs.raw_a);
-	    	//uart_print_float(cs.i_a);
+	    	//uart_print(cs.raw_a);
+	    	uart_print_float(fabsf(cs.i_c));
 	    }
     /* USER CODE END WHILE */
 

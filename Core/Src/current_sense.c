@@ -30,30 +30,7 @@ void current_sense_error_check(CurrentSense *cs)
 	  if (!cs->offset_done) { bldc_stop(&maxon); Error_Handler(); }
 }
 
-
-//uint16_t HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc, CurrentSense *cs)
-//{
-//    if (hadc->Instance != ADC2) return;
-//
-//    cs->raw_a = (uint16_t)HAL_ADCEx_InjectedGetValue(&hadc1, ADC_INJECTED_RANK_1);
-//    cs->raw_b = (uint16_t)HAL_ADCEx_InjectedGetValue(&hadc2, ADC_INJECTED_RANK_1);
-//
-//    if (!offset_done) {
-//    	cs->acc_a += cs->raw_a; cs->acc_b += cs->raw_b;
-//        if (++acc_n >= n_offset_samples) {
-//        	cs->off_a = (float)cs->acc_a / (float)cs->acc_n;
-//        	cs->off_b = (float)cs->acc_b / (float)cs->acc_n;
-//        	cs->offset_done = 1;
-//        }
-//    } else {
-//    	cs->i_a = ((float)cs->raw_a - cs->off_a) * amps_per_count(sense_ratio_a);
-//    	cs->i_b = ((float)cs->raw_b - cs->off_b) * amps_per_count(sense_ratio_b);
-//    	cs->i_c = -(cs->i_a + cs->i_b);
-//    }
-//
-//    return (cs->raw_a);
-//}
-
+// callback for current sense
 void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
 {
     if (hadc->Instance != ADC2) return;
@@ -73,6 +50,6 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
     } else {
         cs.i_a = ((float)cs.raw_a - cs.off_a) * amps_per_count(sense_ratio_a);
         cs.i_b = ((float)cs.raw_b - cs.off_b) * amps_per_count(sense_ratio_b);
-        cs.i_c = -(cs.i_a + cs.i_b);
+        cs.i_c = -(cs.i_a + cs.i_b); // kirchoff's law
     }
 }

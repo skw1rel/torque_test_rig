@@ -1,2 +1,2 @@
 ../Core/Src/current_sense.c:26:6:current_sense_error_check	4
-../Core/Src/current_sense.c:57:6:HAL_ADCEx_InjectedConvCpltCallback	4
+../Core/Src/current_sense.c:34:6:HAL_ADCEx_InjectedConvCpltCallback	4

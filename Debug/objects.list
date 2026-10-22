@@ -3,6 +3,7 @@
 "./Core/Src/current_sense.o"
 "./Core/Src/gpio.o"
 "./Core/Src/main.o"
+"./Core/Src/park_clarke.o"
 "./Core/Src/pid_control.o"
 "./Core/Src/stm32g4xx_hal_msp.o"
 "./Core/Src/stm32g4xx_it.o"

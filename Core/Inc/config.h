@@ -13,7 +13,7 @@
 #define BLDC_ARR        8499.0f   // matches MX_TIM1_Init
 #define BLDC_UPDATE_HZ  10000.0f  // TIM3: 170 MHz / 170 / 100 = 10 kHz
 #define bldc_amp_default 0.05f
-#define bldc_freq_default 0.25f   // ~ step_size 0.03 rad @ 10 kHz, was 47.7, was last 10
+#define bldc_freq_default 0.3f   // ~ step_size 0.03 rad @ 10 kHz, was 47.7, was last 10
 #define amplitude_max 0.45f
 #define amplitude_min 0.0f
 
