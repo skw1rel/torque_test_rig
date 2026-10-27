@@ -1,0 +1,5 @@
+../Core/Src/encoder_abz.c:15:6:encoder_init	24	static
+../Core/Src/encoder_abz.c:27:6:encoder_start	16	static
+../Core/Src/encoder_abz.c:32:6:encoder_stop	16	static
+../Core/Src/encoder_abz.c:39:6:encoder_update	16	static
+../Core/Src/encoder_abz.c:46:6:encoder_speed_LPF	32	static

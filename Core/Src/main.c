@@ -30,6 +30,7 @@
 #include "config.h"
 #include "current_sense.h"
 #include "uart.h"
+#include "encoder_abz.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -107,6 +108,7 @@ int main(void)
   MX_ADC1_Init();
   MX_ADC2_Init();
   MX_USART2_UART_Init();
+  MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
   bldc_init(&maxon, &htim1, &htim3, TIM_CHANNEL_1, TIM_CHANNEL_2, TIM_CHANNEL_3,
             GPIOA, GPIO_PIN_5 | GPIO_PIN_6 | GPIO_PIN_7);
@@ -128,6 +130,13 @@ int main(void)
 
   bldc_amplitude(&maxon, bldc_amp_default);
 
+  // encoder initialisation
+  encoder_init(&AM4096Q, &htim2, "AM4096Q");
+
+  __HAL_TIM_SET_COUNTER(&htim2, 0);
+
+  encoder_start(&AM4096Q);
+
   // uart init
   uint32_t last_uart_time = 0;
 
@@ -141,8 +150,12 @@ int main(void)
 	    if (current_time - last_uart_time >= uart_reading_sampling_period)
 	    {
 	    	last_uart_time = current_time;
+
+	    	encoder_update(&AM4096Q);
+
+	    	uart_print(AM4096Q.counter);
 	    	//uart_print(cs.raw_a);
-	    	uart_print_float(fabsf(cs.i_c));
+	    	//uart_print_float(fabsf(cs.i_c));
 	    }
     /* USER CODE END WHILE */
 
