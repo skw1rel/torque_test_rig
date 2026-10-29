@@ -31,6 +31,7 @@
 #include "current_sense.h"
 #include "uart.h"
 #include "encoder_abz.h"
+#include "foc_control.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -110,7 +111,7 @@ int main(void)
   MX_USART2_UART_Init();
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
-  bldc_init(&maxon, &htim1, &htim3, TIM_CHANNEL_1, TIM_CHANNEL_2, TIM_CHANNEL_3,
+  bldc_init(&maxon, maxon_npp, maxon_inductance, maxon_Vnominal, maxon_Imax, &htim1, &htim3, TIM_CHANNEL_1, TIM_CHANNEL_2, TIM_CHANNEL_3,
             GPIOA, GPIO_PIN_5 | GPIO_PIN_6 | GPIO_PIN_7);
   bldc_speed(&maxon, bldc_freq_default);
   bldc_direction(&maxon, BLDC_ANTICLOCKWISE);
@@ -126,7 +127,7 @@ int main(void)
   __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_4, 8299);
   HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_4);   /* starts the ADC trigger */
 //HAL_Delay(100);
-  current_sense_error_check(&cs);
+  current_sense_fault_check(&cs);
 
   bldc_amplitude(&maxon, bldc_amp_default);
 
@@ -140,6 +141,8 @@ int main(void)
   // uart init
   uint32_t last_uart_time = 0;
 
+  // foc init
+  last_foc_time = 0;
   /* USER CODE END 2 */
 
   /* Infinite loop */

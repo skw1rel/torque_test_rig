@@ -33,6 +33,6 @@ typedef struct {
 
 extern CurrentSense cs;
 
-void current_sense_error_check(CurrentSense *cs);
+void current_sense_fault_check(CurrentSense *cs);
 
 #endif /* INC_CURRENT_SENSE_H_ */

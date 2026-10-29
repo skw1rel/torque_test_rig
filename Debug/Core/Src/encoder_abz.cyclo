@@ -2,4 +2,4 @@
 ../Core/Src/encoder_abz.c:27:6:encoder_start	1
 ../Core/Src/encoder_abz.c:32:6:encoder_stop	1
 ../Core/Src/encoder_abz.c:39:6:encoder_update	2
-../Core/Src/encoder_abz.c:46:6:encoder_speed_LPF	3
+../Core/Src/encoder_abz.c:47:6:encoder_speed	3

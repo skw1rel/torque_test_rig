@@ -23,7 +23,7 @@
 CurrentSense cs;
 
 // error check to add before the main loop to prevent faults
-void current_sense_error_check(CurrentSense *cs)
+void current_sense_fault_check(CurrentSense *cs)
 {
 	  uint32_t t0 = HAL_GetTick();
 	  while (!cs->offset_done && (HAL_GetTick() - t0) < 200U) { }

@@ -1,0 +1,2 @@
+../Core/Src/foc_control.c:23:6:foc_bldc_init	1
+../Core/Src/foc_control.c:30:6:foc_bldc	2

@@ -21,6 +21,6 @@ typedef struct {
 extern PID pid; // speed pid1
 
 void PID_init(PID *pid, float Kp, float Ki, float Kd, float out_min, float out_max);
-float PID_calc(float command_speed, PID *pid, float dt);
+float PID_calc(float target, PID *pid, float dt, float measurement);
 
 #endif /* INC_PID_CONTROL_H_ */

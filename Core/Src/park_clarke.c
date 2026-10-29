@@ -18,10 +18,10 @@ void ParkTransform_init(ParkClarke *pc, int num_pole_pairs){
 	pc->offset_e = 0;
 }
 
-void theta_e_calc (ParkClarke *pc/*, QuadEncoder *enc*/){
+void theta_e_calc (ParkClarke *pc, EncoderABZ *enc){
 
 	// function requires encoder reading already updated
-	uint16_t counts = (uint16_t)0;//(enc->counter & 0x0FFF);
+	uint16_t counts = (uint16_t)(enc->counter & 0x0FFF);
     pc->theta_m = (uint16_t)(counts << 4);
     pc->theta_e = (uint16_t)((uint32_t)pc->theta_m * pc->npp);
 

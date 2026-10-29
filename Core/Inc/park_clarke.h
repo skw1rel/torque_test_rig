@@ -10,6 +10,8 @@
 
 #include <stdint.h>
 #include "config.h"
+#include "encoder_abz.h"
+#include "current_sense.h"
 
 #define theta2rad (6.28318531f / 65536.0f)
 #define one_over_root_three 0.5773503f
@@ -45,9 +47,9 @@ typedef struct {
 extern ParkClarke pc; // maxon
 
 void ParkTransform_init(ParkClarke *pc, int num_pole_pairs);
-void theta_e_calc (ParkClarke *pc/*, QuadEncoder *enc*/);
-void trig_init(void);
-void park_transform_calc(ParkClarke *pc);
-void inv_park_transform_calc(ParkClarke *pc);
+void theta_e_calc (ParkClarke *pc, EncoderABZ *enc);
+void park_transform(ParkClarke *pc);
+void inv_park_transform(ParkClarke *pc);
+void clarke_transform(ParkClarke *pc, CurrentSense *cs);
 
 #endif /* INC_PARK_CLARKE_H_ */

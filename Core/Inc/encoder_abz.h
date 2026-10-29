@@ -19,6 +19,7 @@ typedef struct {
     int32_t				angular_velocity;
     int8_t              direction; // 0 = CW, 1 = CCW
     uint32_t prev_counter; // used for speed reading
+    float rad;
 } EncoderABZ;
 
 extern EncoderABZ AM4096Q;

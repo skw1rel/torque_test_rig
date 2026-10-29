@@ -41,9 +41,10 @@ void encoder_update(EncoderABZ *enc)
     if (enc == NULL) return;
     enc->counter   = (int32_t)__HAL_TIM_GET_COUNTER(enc->timer);
     enc->direction = __HAL_TIM_IS_TIM_COUNTING_DOWN(enc->timer);
+    enc->rad = ((float)enc->counter * 6.283185f) / 4096.0f;
 }
 
-void encoder_speed_LPF(EncoderABZ *enc, float dt, LPF *lp){
+void encoder_speed(EncoderABZ *enc, float dt, LPF *lp){
 
 	int32_t delta_count = enc->counter - enc->prev_counter;
     enc->prev_counter = enc->counter;

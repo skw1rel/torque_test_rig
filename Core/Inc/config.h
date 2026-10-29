@@ -8,6 +8,19 @@
 #ifndef INC_CONFIG_H_
 #define INC_CONFIG_H_
 
+// Maxon ECX B789F0EC4747 parameters
+#define maxon_inductance 0.00000978 // 0.00978 mH according to data sheet, hope this is right
+#define maxon_npp 1 //
+#define maxon_Vnominal 18 // 18V
+#define maxon_Imax 6.28 // 6.28A
+
+// FOC parameters
+#define FF_Vd_maxon 0
+#define FF_Vq_maxon 0
+
+#define FF_Id_maxon 0
+#define FF_Iq_maxon 0
+
 // BLDC movement
 #define PHASE_SHIFT     (TWO_PI / 3.0f) // eg 120 degrees between phases on bldc, in radians
 #define BLDC_ARR        8499.0f   // matches MX_TIM1_Init

@@ -22,7 +22,7 @@ BLDCMotor maxon;
 
 /* Functions */
 // initialise motor
-void bldc_init(BLDCMotor *motor, TIM_HandleTypeDef *pwm_timer, TIM_HandleTypeDef *update_timer,
+void bldc_init(BLDCMotor *motor, int num_pp, float L, float V, float I, TIM_HandleTypeDef *pwm_timer, TIM_HandleTypeDef *update_timer,
                uint32_t ch_a, uint32_t ch_b, uint32_t ch_c,
                GPIO_TypeDef *en_port, uint16_t en_pins)
 {
@@ -34,8 +34,13 @@ void bldc_init(BLDCMotor *motor, TIM_HandleTypeDef *pwm_timer, TIM_HandleTypeDef
    motor->en_port      = en_port;
    motor->en_pins      = en_pins;
 
+   motor->Vnom = V;
+   motor->Imax = I;
+   motor->Lphase = L;
+   motor->Npp = num_pp;
+
    motor->arr              = BLDC_ARR;
-   motor->mid_duty         = BLDC_ARR / 2.0f;
+   motor->mid_duty         = BLDC_ARR / 2.0f; // division by 2 to get 50% duty
    motor->update_freq_hz   = BLDC_UPDATE_HZ;
    motor->electrical_angle = 0.0f;
    motor->current_dir      = BLDC_CLOCKWISE;

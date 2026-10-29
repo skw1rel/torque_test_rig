@@ -19,11 +19,9 @@ void PID_init(PID *pid, float Kp, float Ki, float Kd, float out_min, float out_m
     pid->out_min = out_min;  pid->out_max = out_max;
 }
 
-float PID_calc(float target, PID *pid, float dt){
+float PID_calc(float target, PID *pid, float dt, float measurement){
 
-    float measurement = 0;
-
-    float error = 0;
+    float error = target - measurement;
 
     // Proportional
     float P = pid->Kp * error;
