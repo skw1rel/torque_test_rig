@@ -33,11 +33,8 @@ Core/Src/foc_control.o: ../Core/Src/foc_control.c \
  ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h \
  ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h \
  ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h \
- ../Core/Inc/filters.h ../Core/Inc/pid_control.h \
- ../Core/Inc/current_sense.h ../Core/Inc/park_clarke.h \
- ../Core/Inc/config.h ../Core/Inc/encoder_abz.h \
- ../Core/Inc/current_sense.h ../Core/Inc/main.h \
- ../Core/Inc/bldc_commands.h ../Core/Inc/main.h
+ ../Core/Inc/pid_control.h ../Core/Inc/current_sense.h \
+ ../Core/Inc/park_clarke.h ../Core/Inc/main.h ../Core/Inc/bldc_commands.h
 ../Core/Inc/foc_control.h:
 ../Core/Inc/config.h:
 ../Core/Inc/filters.h:
@@ -74,13 +71,8 @@ Core/Src/foc_control.o: ../Core/Src/foc_control.c \
 ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h:
 ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h:
 ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h:
-../Core/Inc/filters.h:
 ../Core/Inc/pid_control.h:
 ../Core/Inc/current_sense.h:
 ../Core/Inc/park_clarke.h:
-../Core/Inc/config.h:
-../Core/Inc/encoder_abz.h:
-../Core/Inc/current_sense.h:
 ../Core/Inc/main.h:
 ../Core/Inc/bldc_commands.h:
-../Core/Inc/main.h:

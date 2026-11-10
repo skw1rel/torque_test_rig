@@ -15,8 +15,9 @@
 
 #define theta2rad (6.28318531f / 65536.0f)
 #define one_over_root_three 0.5773503f
+#define root_three_over_two 0.8660254f
 
-typedef struct {
+typedef struct ParkClarke{
 	// input
 	float i_alpha;
 	float i_beta;
@@ -33,8 +34,12 @@ typedef struct {
 	float v_alpha;
 	float v_beta;
 
+	float v_a;
+	float v_b;
+	float v_c;
+
 	// electrical angles
-	uint16_t npp; // number of pole pairs
+	//uint16_t npp; // number of pole pairs
 	uint16_t theta_m; // mechanical shaft angle
 	uint16_t theta_e; // electrical angle
 	float theta_e_rad;
@@ -46,10 +51,11 @@ typedef struct {
 
 extern ParkClarke pc; // maxon
 
-void ParkTransform_init(ParkClarke *pc, int num_pole_pairs);
-void theta_e_calc (ParkClarke *pc, EncoderABZ *enc);
+void ParkTransform_init(ParkClarke *pc);
+void theta_e_calc (ParkClarke *pc, EncoderABZ *enc, uint16_t npp);
 void park_transform(ParkClarke *pc);
 void inv_park_transform(ParkClarke *pc);
 void clarke_transform(ParkClarke *pc, CurrentSense *cs);
+void inv_clarke_transform(ParkClarke *pc);
 
 #endif /* INC_PARK_CLARKE_H_ */

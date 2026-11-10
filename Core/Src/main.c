@@ -61,7 +61,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-
+  int foc_flag;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -111,10 +111,10 @@ int main(void)
   MX_USART2_UART_Init();
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
-  bldc_init(&maxon, maxon_npp, maxon_inductance, maxon_Vnominal, maxon_Imax, &htim1, &htim3, TIM_CHANNEL_1, TIM_CHANNEL_2, TIM_CHANNEL_3,
+  bldc_init(&maxon, maxon_npp, maxon_inductance, maxon_phase_resistance, maxon_Vnominal, maxon_Imax, &htim1, &htim3, TIM_CHANNEL_1, TIM_CHANNEL_2, TIM_CHANNEL_3,
             GPIOA, GPIO_PIN_5 | GPIO_PIN_6 | GPIO_PIN_7);
-  bldc_speed(&maxon, bldc_freq_default);
-  bldc_direction(&maxon, BLDC_ANTICLOCKWISE);
+  //bldc_speed(&maxon, bldc_freq_default);
+  //bldc_direction(&maxon, BLDC_CLOCKWISE);
 
   HAL_ADCEx_Calibration_Start(&hadc1, ADC_SINGLE_ENDED);
   HAL_ADCEx_Calibration_Start(&hadc2, ADC_SINGLE_ENDED);
@@ -129,7 +129,7 @@ int main(void)
 //HAL_Delay(100);
   current_sense_fault_check(&cs);
 
-  bldc_amplitude(&maxon, bldc_amp_default);
+  //bldc_amplitude(&maxon, bldc_amp_default);
 
   // encoder initialisation
   encoder_init(&AM4096Q, &htim2, "AM4096Q");
@@ -142,7 +142,15 @@ int main(void)
   uint32_t last_uart_time = 0;
 
   // foc init
-  last_foc_time = 0;
+  ParkTransform_init(&pc);
+  LPF_init(&lp1, 0.5);
+  PID_init(&pid_vd, 0.005, 66, 0, -1, 1); // high clamps for testing
+  PID_init(&pid_vq, 0.005, 66, 0, -1, 1); // high clamps for testing
+  foc_bldc_init(&foc_maxon, 0, 0, 0, 0);
+
+  foc_align(&maxon, &AM4096Q, &pc, maxon_Vnominal, Valign);
+  foc_flag = 0;
+
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -156,9 +164,14 @@ int main(void)
 
 	    	encoder_update(&AM4096Q);
 
-	    	uart_print(AM4096Q.counter);
+	    	//uart_print(AM4096Q.counter);
 	    	//uart_print(cs.raw_a);
 	    	//uart_print_float(fabsf(cs.i_c));
+	    }
+
+	    if (foc_flag){
+	    	foc_bldc(&foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, iq_target, maxon_Vnominal, dt_foc);
+	    	foc_flag = 0;
 	    }
     /* USER CODE END WHILE */
 
@@ -217,7 +230,8 @@ void SystemClock_Config(void)
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
     if (htim->Instance == TIM3){
-    	bldc_update(&maxon);
+//    	bldc_update(&maxon);
+    	foc_flag = 1;
     }
 }
 

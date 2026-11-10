@@ -8,15 +8,34 @@
 #ifndef INC_FOC_CONTROL_H_
 #define INC_FOC_CONTROL_H_
 
+#include "config.h"
+#include "filters.h"
+#include "encoder_abz.h"
+#include "pid_control.h"
+#include "current_sense.h"
+#include "park_clarke.h"
+#include "main.h"
+#include "bldc_commands.h"
+
 extern uint32_t last_foc_time;
 
 typedef struct {
+
     float FF_Vd;
     float FF_Vq;
     float FF_Id;
     float FF_Iq;
+
+//    float pwm_a;
+//    float pwm_b;
+//    float pwm_c;
+
 } FOC;
 
-extern FOC foc;
+void foc_bldc_init(FOC *foc, float vdff, float vqff, float idff, float iqff);
+void foc_align(BLDCMotor *motor, EncoderABZ *enc, ParkClarke *pc, float Vbus, float V_align);
+void foc_bldc(FOC *foc, BLDCMotor *motor, EncoderABZ *enc, LPF *lpf1, ParkClarke *pc, CurrentSense *cs, PID *pid_vd, PID *pid_vq, float target_Iq, float Vbus, float dt);
+
+extern FOC foc_maxon;
 
 #endif /* INC_FOC_CONTROL_H_ */

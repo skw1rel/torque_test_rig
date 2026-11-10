@@ -9,6 +9,8 @@
 #include "config.h"
 
 PID pid;
+PID pid_vd;
+PID pid_vq;
 
 // initialise pid constants and calculations
 void PID_init(PID *pid, float Kp, float Ki, float Kd, float out_min, float out_max)

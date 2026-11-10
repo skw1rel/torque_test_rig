@@ -11,6 +11,8 @@
 #include "main.h"
 #include <stdint.h>
 
+typedef struct ParkClarke ParkClarke;
+
 typedef enum {
     BLDC_DIRECTION_UNKNOWN = 0,
     BLDC_CLOCKWISE,
@@ -26,8 +28,9 @@ typedef struct {
     GPIO_TypeDef *en_port;            // EV6540H enable pins (PA5, PA6, PA7)
     uint16_t en_pins;
 
-    int Npp;
+    uint16_t Npp;
     float Lphase;
+    float Rphase;
     float Imax;
     float Vnom;
 
@@ -43,9 +46,10 @@ typedef struct {
     uint8_t running;
 } BLDCMotor;
 
+
 extern BLDCMotor maxon;
 
-void bldc_init(BLDCMotor *motor, int num_pp, float L, float V, float I, TIM_HandleTypeDef *pwm_timer, TIM_HandleTypeDef *update_timer,
+void bldc_init(BLDCMotor *motor, int num_pp, float L, float R, float V, float I, TIM_HandleTypeDef *pwm_timer, TIM_HandleTypeDef *update_timer,
         		uint32_t ch_a, uint32_t ch_b, uint32_t ch_c, GPIO_TypeDef *en_port, uint16_t en_pins);
 void bldc_direction(BLDCMotor *motor, BLDCDirection direction);
 void bldc_speed(BLDCMotor *motor, float elec_freq_hz);   // electrical Hz
@@ -53,6 +57,7 @@ void bldc_amplitude(BLDCMotor *motor, float pct);        // 0.0 - 1.0
 void bldc_start(BLDCMotor *motor);
 void bldc_stop(BLDCMotor *motor);
 void bldc_update(BLDCMotor *motor);                      // call from TIM3 period callback
+void spwm_update(BLDCMotor *motor, ParkClarke *pc, float Vbus);
 
 
 

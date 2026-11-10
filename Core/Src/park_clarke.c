@@ -7,23 +7,22 @@
 
 #include "park_clarke.h"
 #include "config.h"
-#include "bldc_commands.h"
 #include "current_sense.h"
 #include <math.h>
 
+
 ParkClarke pc; // maxon
 
-void ParkTransform_init(ParkClarke *pc, int num_pole_pairs){
-	pc->npp = num_pole_pairs;
+void ParkTransform_init(ParkClarke *pc){
 	pc->offset_e = 0;
 }
 
-void theta_e_calc (ParkClarke *pc, EncoderABZ *enc){
+void theta_e_calc (ParkClarke *pc, EncoderABZ *enc, uint16_t npp){
 
 	// function requires encoder reading already updated
 	uint16_t counts = (uint16_t)(enc->counter & 0x0FFF);
     pc->theta_m = (uint16_t)(counts << 4);
-    pc->theta_e = (uint16_t)((uint32_t)pc->theta_m * pc->npp);
+    pc->theta_e = (uint16_t)((uint32_t)pc->theta_m * npp);
 
     //if (enc->direction == ANTICLOCKWISE) pc->theta_e = (uint16_t)(-pc->theta_e);
 
@@ -33,6 +32,8 @@ void theta_e_calc (ParkClarke *pc, EncoderABZ *enc){
     pc->theta_e_rad = (float)pc->theta_e * theta2rad;
 
 }
+
+// i need to make both clarke transform functions sign change with rotor direction sign
 
 void park_transform(ParkClarke *pc){
 
@@ -50,8 +51,16 @@ void inv_park_transform(ParkClarke *pc){
 	pc->v_beta  = pc->Vd * pc->sin_theta + pc->Vq * pc->cos_theta;
 }
 
+// i need to make both clarke transform functions sign change with rotor direction sign
+
+
 void clarke_transform(ParkClarke *pc, CurrentSense *cs){
 	pc->i_alpha = cs->i_a;
 	pc->i_beta = one_over_root_three * (cs->i_a + (2.0f * cs->i_b));
+}
 
+void inv_clarke_transform(ParkClarke *pc) {
+    pc->v_a = pc->v_alpha;
+    pc->v_b = -0.5f * pc->v_alpha + (root_three_over_two * pc->v_beta);
+    pc->v_c = -0.5f * pc->v_alpha - (root_three_over_two * pc->v_beta);
 }

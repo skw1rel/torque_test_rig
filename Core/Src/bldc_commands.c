@@ -11,6 +11,7 @@
 #include "config.h"
 #include "main.h"
 #include <math.h>
+#include "park_clarke.h"
 
 #ifndef M_PI
 #define M_PI 3.14159265358979f
@@ -22,7 +23,7 @@ BLDCMotor maxon;
 
 /* Functions */
 // initialise motor
-void bldc_init(BLDCMotor *motor, int num_pp, float L, float V, float I, TIM_HandleTypeDef *pwm_timer, TIM_HandleTypeDef *update_timer,
+void bldc_init(BLDCMotor *motor, int num_pp, float L, float R, float V, float I, TIM_HandleTypeDef *pwm_timer, TIM_HandleTypeDef *update_timer,
                uint32_t ch_a, uint32_t ch_b, uint32_t ch_c,
                GPIO_TypeDef *en_port, uint16_t en_pins)
 {
@@ -37,6 +38,7 @@ void bldc_init(BLDCMotor *motor, int num_pp, float L, float V, float I, TIM_Hand
    motor->Vnom = V;
    motor->Imax = I;
    motor->Lphase = L;
+   motor->Rphase = R;
    motor->Npp = num_pp;
 
    motor->arr              = BLDC_ARR;
@@ -139,4 +141,36 @@ void bldc_update(BLDCMotor *motor)
    __HAL_TIM_SET_COMPARE(motor->pwm_timer, motor->channel_a, duty_A);
    __HAL_TIM_SET_COMPARE(motor->pwm_timer, motor->channel_b, duty_B);
    __HAL_TIM_SET_COMPARE(motor->pwm_timer, motor->channel_c, duty_C);
+}
+
+
+void spwm_update(BLDCMotor *motor, ParkClarke *pc, float Vbus) {
+
+	// protect against div by 0
+	if (Vbus < 1.0f) return;
+
+    // Correct scaling using full 18V DC supply reference
+    float Ua = pc->v_a / Vbus;
+    float Ub = pc->v_b / Vbus;
+    float Uc = pc->v_c / Vbus;
+
+    // Shift [-0.5, +0.5] to [0.0, 1.0] for timer duty cycles
+    float da = Ua + 0.5f;
+    float db = Ub + 0.5f;
+    float dc = Uc + 0.5f;
+
+    // clamping
+    if (da < 0.0f) da = 0.0f; else if (da > 1.0f) da = 1.0f;
+    if (db < 0.0f) db = 0.0f; else if (db > 1.0f) db = 1.0f;
+    if (dc < 0.0f) dc = 0.0f; else if (dc > 1.0f) dc = 1.0f;
+
+    uint32_t dc_a = (uint32_t)(da * motor->arr);
+    uint32_t dc_b = (uint32_t)(db * motor->arr);
+    uint32_t dc_c = (uint32_t)(dc * motor->arr);
+
+    // write to motor
+    __HAL_TIM_SET_COMPARE(motor->pwm_timer, motor->channel_a, dc_a);
+    __HAL_TIM_SET_COMPARE(motor->pwm_timer, motor->channel_b, dc_b);
+    __HAL_TIM_SET_COMPARE(motor->pwm_timer, motor->channel_c, dc_c);
+
 }
