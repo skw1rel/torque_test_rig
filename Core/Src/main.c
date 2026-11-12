@@ -111,47 +111,59 @@ int main(void)
   MX_USART2_UART_Init();
   MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
-  bldc_init(&maxon, maxon_npp, maxon_inductance, maxon_phase_resistance, maxon_Vnominal, maxon_Imax, &htim1, &htim3, TIM_CHANNEL_1, TIM_CHANNEL_2, TIM_CHANNEL_3,
+  /* ---- motor / driver init ---- */
+//  bldc_init(&maxon, maxon_npp, maxon_inductance, maxon_phase_resistance, maxon_Vnominal, maxon_Imax,
+//            &htim1, &htim3, TIM_CHANNEL_1, TIM_CHANNEL_2, TIM_CHANNEL_3,
+//            GPIOA, GPIO_PIN_5 | GPIO_PIN_6 | GPIO_PIN_7);
+  bldc_init(&maxon, nema17_npp, nema17_inductance, nema17_phase_resistance, nema17_Vnominal, nema17_Imax,
+            &htim1, &htim3, TIM_CHANNEL_1, TIM_CHANNEL_2, TIM_CHANNEL_3,
             GPIOA, GPIO_PIN_5 | GPIO_PIN_6 | GPIO_PIN_7);
-  //bldc_speed(&maxon, bldc_freq_default);
-  //bldc_direction(&maxon, BLDC_CLOCKWISE);
 
+  /* ---- ADC ---- */
   HAL_ADCEx_Calibration_Start(&hadc1, ADC_SINGLE_ENDED);
   HAL_ADCEx_Calibration_Start(&hadc2, ADC_SINGLE_ENDED);
   HAL_ADCEx_InjectedStart(&hadc1);
   HAL_ADCEx_InjectedStart_IT(&hadc2);
 
-  /* Offset capture: energised at amplitude 0 = 50% duty = zero net current */
-  bldc_amplitude(&maxon, 0.0f);
-  bldc_start(&maxon);
+  /* ---- zero-current offset capture ---- */
+  // all three legs at 50% BEFORE the bridge is enabled, so no coil sees any voltage
+  uint32_t mid = (uint32_t)(maxon.arr * 0.5f);
+  __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, mid);
+  __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_2, mid);
+  __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_3, mid);
   __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_4, 8299);
-  HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_4);   /* starts the ADC trigger */
-//HAL_Delay(100);
-  current_sense_fault_check(&cs);
 
-  //bldc_amplitude(&maxon, bldc_amp_default);
+  bldc_start(&maxon);                         // enables bridge, starts PWM and TIM3
+  HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_4);   // starts the ADC trigger
 
-  // encoder initialisation
+  HAL_Delay(50);                              // let outputs and current settle
+
+  // restart the averaging now that the real current is zero
+  cs.acc_a = 0; cs.acc_b = 0; cs.acc_n = 0;
+  cs.offset_done = 0;                         // set last
+  current_sense_fault_check(&cs);             // waits for the offset, stops and errors on timeout
+
+  /* ---- encoder ---- */
   encoder_init(&AM4096Q, &htim2, "AM4096Q");
-
   __HAL_TIM_SET_COUNTER(&htim2, 0);
-
   encoder_start(&AM4096Q);
 
-  // uart init
+  /* ---- uart timing ---- */
   uint32_t last_uart_time = 0;
 
-  // foc init
+  /* ---- foc init ---- */
   ParkTransform_init(&pc);
   LPF_init(&lp1, 0.5);
-
   foc_bldc_init(&foc_maxon, 0, 0, 0, 0);
 
+  /* ---- align rotor to the d-axis and store the electrical offset ---- */
   foc_stepper_align(&maxon, &AM4096Q, &pc, nema17_Vnominal, Valign);
 
-  // pid calls, important to do after foc bldc align for clamp reset
-  PID_init(&pid_vd, 3.0, 1600, 0, -6, 6); // high clamps for testing, used this for maxon   PID_init(&pid_vq, 0.005, 66, 0, -1, 1); // high clamps for testing
-  PID_init(&pid_vq, 3.0, 1600, 0, -6, 6); // high clamps for testing
+  /* ---- PIDs: init AFTER the alignment so the integrators start at zero ---- */
+  // Kp = L*w, Ki = R*w (w = 1000 rad/s); clamps +/-2 V until sign and offset are verified
+  PID_init(&pid_vd, 3.0f, 1600.0f, 0.0f, -2.0f, 2.0f);
+  PID_init(&pid_vq, 3.0f, 1600.0f, 0.0f, -2.0f, 2.0f);
+
   foc_flag = 0;
 
   /* USER CODE END 2 */
@@ -174,6 +186,20 @@ int main(void)
 
 	    if (foc_flag){
 	    	foc_stepper(&foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, iq_target, nema17_Vnominal, dt_foc);
+
+//	        static float ang = 0.0f;
+//	        const float V    = 1.0f;     // volts, about 0.6 A through 1.6 ohm
+//	        const float f_e  = 5.0f;     // electrical Hz (about 6 rpm for a 50 pole-pair stepper)
+//
+//	        ang += 6.2831853f * f_e * dt_foc;
+//	        if (ang > 6.2831853f) ang -= 6.2831853f;
+//
+//	        pc.v_a = V * cosf(ang);     // coil A
+//	        pc.v_b = V * sinf(ang);     // coil B
+//	        pc.v_c = 0.0f;              // common leg at 50%
+
+//	    	pc.v_a = 0.0f;  pc.v_b = 1.0f;  pc.v_c = 0.0f;
+//	        spwm_update(&maxon, &pc, 6.0f);
 	    	foc_flag = 0;
 	    }
     /* USER CODE END WHILE */

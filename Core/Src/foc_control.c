@@ -128,7 +128,7 @@ void foc_bldc(FOC *foc, BLDCMotor *motor, EncoderABZ *enc, LPF *lpf1, ParkClarke
 //	pc->Vq = PID_calc(target_Iq, pid_vq, dt, pc->Iq);
 
 	pc->Vd = 0.0f;
-	pc->Vq = 0.1f;
+	pc->Vq = 1.5f;
 
 
 
@@ -205,8 +205,10 @@ void foc_stepper(FOC *foc, BLDCMotor *motor, EncoderABZ *enc, LPF *lpf1, ParkCla
 	pc->Vd = PID_calc(target_Id, pid_vd, dt, pc->Id);
 	pc->Vq = PID_calc(target_Iq, pid_vq, dt, pc->Iq);
 
-//	pc->Vd = 0.0f;
-//	pc->Vq = -0.3f;
+	//pc->Vd = 0.0f;
+	//pc->Vq = -1.5f;
+
+
 
 
 

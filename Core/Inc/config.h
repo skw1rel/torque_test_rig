@@ -26,11 +26,11 @@
 // nema 17 parameters
 #define nema17_inductance 0.003f // H
 #define nema17_npp 50 //
-#define nema17_Vnominal 12.0f // Vbus
+#define nema17_Vnominal 6.0f // Vbus
 #define nema17_Imax 1.5f //
 #define nema17_phase_resistance 1.6f // ohms
 
-#define Valign 2.0f // heavily subject to change, was 0.15 for bldc
+#define Valign 1.0f // heavily subject to change, was 0.15 for bldc
 
 // FOC parameters
 #define FF_Vd_maxon 0
@@ -48,7 +48,7 @@
 #define pqpid 10
 #define iqpid 1
 #define dqpid 0
-#define iq_target 0.05f // -0.03f attempt for bldc
+#define iq_target 1.5f // -0.03f attempt for bldc
 
 #define dt_foc 0.001f
 
@@ -66,7 +66,7 @@
 #define r_eq_ohm          2495.0f   /* 4.99k || 4.99k */
 #define sense_ratio_a     9200.0f   /* nominal, trim per channel */
 #define sense_ratio_b     9200.0f
-#define sign              (1.0f)   /* flip if the polarity reads backwards */
+#define sign              (-1.0f)   /* flip if the polarity reads backwards */ // +ve for bldc
 #define n_offset_samples  512U      /* about 25.6 ms at 20 kHz */
 #define amps_per_count(r) (sign * (vref_v / 4095.0f) / r_eq_ohm * (r))
 #define current_default_reading_a 2048.0f
