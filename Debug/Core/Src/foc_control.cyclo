@@ -1,3 +1,5 @@
 ../Core/Src/foc_control.c:17:6:foc_bldc_init	1
-../Core/Src/foc_control.c:24:6:foc_align	2
-../Core/Src/foc_control.c:48:6:foc_bldc	6
+../Core/Src/foc_control.c:24:6:foc_bldc_align	2
+../Core/Src/foc_control.c:48:6:foc_stepper_align	2
+../Core/Src/foc_control.c:85:6:foc_bldc	6
+../Core/Src/foc_control.c:162:6:foc_stepper	6

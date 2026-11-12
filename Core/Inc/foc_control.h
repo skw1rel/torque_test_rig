@@ -32,9 +32,11 @@ typedef struct {
 
 } FOC;
 
-void foc_bldc_init(FOC *foc, float vdff, float vqff, float idff, float iqff);
-void foc_align(BLDCMotor *motor, EncoderABZ *enc, ParkClarke *pc, float Vbus, float V_align);
+void foc_bldc_init(FOC *foc, float vdff, float vqff, float idff, float iqff); // works for both stepper and bldc
+void foc_bldc_align(BLDCMotor *motor, EncoderABZ *enc, ParkClarke *pc, float Vbus, float V_align);
+void foc_stepper_align(BLDCMotor *motor, EncoderABZ *enc, ParkClarke *pc, float Vbus, float V_align);
 void foc_bldc(FOC *foc, BLDCMotor *motor, EncoderABZ *enc, LPF *lpf1, ParkClarke *pc, CurrentSense *cs, PID *pid_vd, PID *pid_vq, float target_Iq, float Vbus, float dt);
+void foc_stepper(FOC *foc, BLDCMotor *motor, EncoderABZ *enc, LPF *lpf1, ParkClarke *pc, CurrentSense *cs, PID *pid_vd, PID *pid_vq, float target_Iq, float Vbus, float dt);
 
 extern FOC foc_maxon;
 

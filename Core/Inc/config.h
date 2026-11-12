@@ -15,7 +15,22 @@
 #define maxon_Imax 0.8f // 6.28A
 #define maxon_phase_resistance 0.0665f // ohms
 
-#define Valign 0.15f // heavily subject to change
+// nema 11 parameters
+
+#define nema11_inductance 0.004f // H
+#define nema11_npp 50 //
+#define nema11_Vnominal 6.0f // Vbus
+#define nema11_Imax 0.5f //
+#define nema11_phase_resistance 5.6f // ohms
+
+// nema 17 parameters
+#define nema17_inductance 0.003f // H
+#define nema17_npp 50 //
+#define nema17_Vnominal 12.0f // Vbus
+#define nema17_Imax 1.5f //
+#define nema17_phase_resistance 1.6f // ohms
+
+#define Valign 2.0f // heavily subject to change, was 0.15 for bldc
 
 // FOC parameters
 #define FF_Vd_maxon 0
@@ -33,7 +48,7 @@
 #define pqpid 10
 #define iqpid 1
 #define dqpid 0
-#define iq_target -0.3f
+#define iq_target 0.05f // -0.03f attempt for bldc
 
 #define dt_foc 0.001f
 

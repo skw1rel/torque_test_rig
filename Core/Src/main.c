@@ -61,7 +61,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-  int foc_flag;
+  volatile int foc_flag;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -144,11 +144,14 @@ int main(void)
   // foc init
   ParkTransform_init(&pc);
   LPF_init(&lp1, 0.5);
-  PID_init(&pid_vd, 0.005, 66, 0, -1, 1); // high clamps for testing
-  PID_init(&pid_vq, 0.005, 66, 0, -1, 1); // high clamps for testing
+
   foc_bldc_init(&foc_maxon, 0, 0, 0, 0);
 
-  foc_align(&maxon, &AM4096Q, &pc, maxon_Vnominal, Valign);
+  foc_stepper_align(&maxon, &AM4096Q, &pc, nema17_Vnominal, Valign);
+
+  // pid calls, important to do after foc bldc align for clamp reset
+  PID_init(&pid_vd, 3.0, 1600, 0, -6, 6); // high clamps for testing, used this for maxon   PID_init(&pid_vq, 0.005, 66, 0, -1, 1); // high clamps for testing
+  PID_init(&pid_vq, 3.0, 1600, 0, -6, 6); // high clamps for testing
   foc_flag = 0;
 
   /* USER CODE END 2 */
@@ -170,7 +173,7 @@ int main(void)
 	    }
 
 	    if (foc_flag){
-	    	foc_bldc(&foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, iq_target, maxon_Vnominal, dt_foc);
+	    	foc_stepper(&foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, iq_target, nema17_Vnominal, dt_foc);
 	    	foc_flag = 0;
 	    }
     /* USER CODE END WHILE */
