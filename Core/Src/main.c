@@ -62,6 +62,7 @@
 
 /* USER CODE BEGIN PV */
   volatile int foc_flag;
+  volatile uint32_t foc_overruns = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -177,7 +178,7 @@ int main(void)
 	    {
 	    	last_uart_time = current_time;
 
-	    	encoder_update(&AM4096Q);
+	    	//encoder_update(&AM4096Q);
 
 	    	//uart_print(AM4096Q.counter);
 	    	//uart_print(cs.raw_a);
@@ -260,6 +261,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
     if (htim->Instance == TIM3){
 //    	bldc_update(&maxon);
+    	if (foc_flag) foc_overruns++;
     	foc_flag = 1;
     }
 }

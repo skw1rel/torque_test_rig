@@ -27,7 +27,7 @@
 #define nema17_inductance 0.003f // H
 #define nema17_npp 50 //
 #define nema17_Vnominal 6.0f // Vbus
-#define nema17_Imax 1.5f //
+#define nema17_Imax 0.8f //
 #define nema17_phase_resistance 1.6f // ohms
 
 #define Valign 1.0f // heavily subject to change, was 0.15 for bldc
@@ -50,7 +50,7 @@
 #define dqpid 0
 #define iq_target 1.5f // -0.03f attempt for bldc
 
-#define dt_foc 0.001f
+#define dt_foc 0.00005f
 
 // BLDC movement
 #define PHASE_SHIFT     (TWO_PI / 3.0f) // eg 120 degrees between phases on bldc, in radians
