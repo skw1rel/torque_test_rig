@@ -37,6 +37,7 @@ void foc_bldc_align(BLDCMotor *motor, EncoderABZ *enc, ParkClarke *pc, float Vbu
 void foc_stepper_align(BLDCMotor *motor, EncoderABZ *enc, ParkClarke *pc, float Vbus, float V_align);
 void foc_bldc(FOC *foc, BLDCMotor *motor, EncoderABZ *enc, LPF *lpf1, ParkClarke *pc, CurrentSense *cs, PID *pid_vd, PID *pid_vq, float target_Iq, float Vbus, float dt);
 void foc_stepper(FOC *foc, BLDCMotor *motor, EncoderABZ *enc, LPF *lpf1, ParkClarke *pc, CurrentSense *cs, PID *pid_vd, PID *pid_vq, float target_Iq, float Vbus, float dt);
+void stepper_speed_foc(float target_speed, PID *pid_speed, FOC *foc, BLDCMotor *motor, EncoderABZ *enc, LPF *lpf1, ParkClarke *pc, CurrentSense *cs, PID *pid_vd, PID *pid_vq, float Vbus, float dt);
 
 extern FOC foc_maxon;
 

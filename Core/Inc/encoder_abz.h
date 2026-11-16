@@ -16,7 +16,7 @@ typedef struct {
     const char        *name;     // "encoder1" and "encoder2"
     TIM_HandleTypeDef *timer;
     int32_t             counter;
-    int32_t				angular_velocity;
+    float				angular_velocity;
     int8_t              direction; // 0 = CW, 1 = CCW
     uint32_t prev_counter; // used for speed reading
     float rad;

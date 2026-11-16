@@ -11,6 +11,7 @@
 PID pid;
 PID pid_vd;
 PID pid_vq;
+PID pid_speed;
 
 // initialise pid constants and calculations
 void PID_init(PID *pid, float Kp, float Ki, float Kd, float out_min, float out_max)
@@ -19,6 +20,7 @@ void PID_init(PID *pid, float Kp, float Ki, float Kd, float out_min, float out_m
     pid->integral = 0.0f; // intialised at 0
     pid->prev_error = 0.0f; // initialised at 0
     pid->out_min = out_min;  pid->out_max = out_max;
+    pid->counter = 21; // initialise at wrap for nested loop logic, want to change later
 }
 
 float PID_calc(float target, PID *pid, float dt, float measurement){

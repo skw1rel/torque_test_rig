@@ -3,3 +3,4 @@
 ../Core/Src/foc_control.c:48:6:foc_stepper_align	2
 ../Core/Src/foc_control.c:85:6:foc_bldc	6
 ../Core/Src/foc_control.c:162:6:foc_stepper	6
+../Core/Src/foc_control.c:247:6:stepper_speed_foc	2

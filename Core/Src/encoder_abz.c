@@ -58,4 +58,5 @@ void encoder_speed(EncoderABZ *enc, float dt, LPF *lp){
     //float unfiltered_speed_rpm = ((float)delta_counts / 4096.0f) / dt * 60.0f; use this if want rpm
 
     enc->angular_velocity = LPF_update(lp, unfiltered_speed_rad);
+
 }

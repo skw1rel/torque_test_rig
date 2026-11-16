@@ -162,8 +162,9 @@ int main(void)
 
   /* ---- PIDs: init AFTER the alignment so the integrators start at zero ---- */
   // Kp = L*w, Ki = R*w (w = 1000 rad/s); clamps +/-2 V until sign and offset are verified
-  PID_init(&pid_vd, 3.0f, 1600.0f, 0.0f, -2.0f, 2.0f);
-  PID_init(&pid_vq, 3.0f, 1600.0f, 0.0f, -2.0f, 2.0f);
+  PID_init(&pid_vd, 3.0f, 1600.0f, 0.0f, -6.0f, 6.0f);
+  PID_init(&pid_vq, 3.0f, 1600.0f, 0.0f, -6.0f, 6.0f);
+  PID_init(&pid_speed, 0.03f, 0.2f, 0.0f, -0.8f, 0.8f);
 
   foc_flag = 0;
 
@@ -186,7 +187,8 @@ int main(void)
 	    }
 
 	    if (foc_flag){
-	    	foc_stepper(&foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, iq_target, nema17_Vnominal, dt_foc);
+	    	//foc_stepper(&foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, iq_target, nema17_Vnominal, dt_foc);
+	    	stepper_speed_foc(15.0f, &pid_speed, &foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, nema17_Vnominal, dt_foc);
 
 //	        static float ang = 0.0f;
 //	        const float V    = 1.0f;     // volts, about 0.6 A through 1.6 ohm

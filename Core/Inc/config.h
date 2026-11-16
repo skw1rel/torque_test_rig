@@ -26,7 +26,7 @@
 // nema 17 parameters
 #define nema17_inductance 0.003f // H
 #define nema17_npp 50 //
-#define nema17_Vnominal 6.0f // Vbus
+#define nema17_Vnominal 12.0f // Vbus
 #define nema17_Imax 0.8f //
 #define nema17_phase_resistance 1.6f // ohms
 
@@ -48,7 +48,7 @@
 #define pqpid 10
 #define iqpid 1
 #define dqpid 0
-#define iq_target 1.5f // -0.03f attempt for bldc
+#define iq_target 1.0f // -0.03f attempt for bldc
 
 #define dt_foc 0.00005f
 

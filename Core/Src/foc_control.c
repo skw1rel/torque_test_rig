@@ -167,7 +167,7 @@ void foc_stepper(FOC *foc, BLDCMotor *motor, EncoderABZ *enc, LPF *lpf1, ParkCla
 	encoder_update(enc);
 
 	// get speed inferred val (filtered using lpf)
-	encoder_speed(enc, dt, lpf1);
+	//encoder_speed(enc, dt, lpf1);
 
 	// get electrical angle measurement
 	theta_e_calc(pc,enc,motor->Npp);
@@ -241,4 +241,19 @@ void foc_stepper(FOC *foc, BLDCMotor *motor, EncoderABZ *enc, LPF *lpf1, ParkCla
 
 	// update motor
 	spwm_update(motor, pc, Vbus);
+}
+
+// pid speed loop implementation
+void stepper_speed_foc(float target_speed, PID *pid_speed, FOC *foc, BLDCMotor *motor, EncoderABZ *enc, LPF *lpf1, ParkClarke *pc, CurrentSense *cs, PID *pid_vd, PID *pid_vq, float Vbus, float dt){
+
+	static float target_Iq = 0;
+
+	if (pid_speed->counter > 20){
+		encoder_speed(enc, dt * 20, lpf1);
+		target_Iq = PID_calc(target_speed, pid_speed, dt * 20, enc->angular_velocity);
+		pid_speed->counter = 1;
+	}
+
+	foc_stepper(foc, motor, enc, lpf1, pc, cs, pid_vd, pid_vq, target_Iq, Vbus, dt);
+	pid_speed->counter ++;
 }
