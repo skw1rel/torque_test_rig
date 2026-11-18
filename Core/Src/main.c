@@ -166,8 +166,10 @@ int main(void)
   // Kp = L*w, Ki = R*w (w = 1000 rad/s); clamps +/-2 V until sign and offset are verified
   PID_init(&pid_vd, 3.0f, 1600.0f, 0.0f, -6.0f, 6.0f);
   PID_init(&pid_vq, 3.0f, 1600.0f, 0.0f, -6.0f, 6.0f);
-  PID_init(&pid_speed, 0.05f, 1.1f, 0.0f, -2.1f, 2.1f); // 0.05 = kp. 1.1 = ki,
+  PID_init(&pid_speed, 0.05f, 1.0f, 0.0f, -2.1f, 2.1f); // 0.05 = kp. 1.1 = ki,
 
+  encoder_update(&AM4096Q);
+  encoder_pll_init(&AM4096Q, &pll);
   foc_flag = 0;
 
   /* USER CODE END 2 */
@@ -183,7 +185,7 @@ int main(void)
 
 	    	//encoder_update(&AM4096Q);
 
-	    	//uart_print(AM4096Q.counter);
+	    	//uart_print(pc.Iq * 100);
 	    	uart_print(AM4096Q.angular_velocity * 100);
 	    	//uart_print_float(fabsf(cs.i_c));
 	    }

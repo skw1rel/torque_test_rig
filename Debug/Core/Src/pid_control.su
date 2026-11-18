@@ -1,3 +1,3 @@
-../Core/Src/pid_control.c:18:6:PID_init	32	static
-../Core/Src/pid_control.c:27:7:PID_calc_speed	48	static
-../Core/Src/pid_control.c:61:7:PID_calc	48	static
+../Core/Src/pid_control.c:22:6:PID_init	32	static
+../Core/Src/pid_control.c:64:7:PID_calc_speed	48	static
+../Core/Src/pid_control.c:86:7:PID_calc	48	static

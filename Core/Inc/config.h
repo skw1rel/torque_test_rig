@@ -48,7 +48,7 @@
 #define pqpid 10
 #define iqpid 1
 #define dqpid 0
-#define iq_target 1.0f // -0.03f attempt for bldc
+#define iq_target 0.2f // -0.03f attempt for bldc
 
 #define dt_foc 0.00005f
 
@@ -75,5 +75,7 @@
 // UART
 #define UART_BUFFER_SIZE 50
 #define uart_reading_sampling_period 50 // period in ms
+
+#define PLL_WN  314.0f
 
 #endif /* INC_CONFIG_H_ */

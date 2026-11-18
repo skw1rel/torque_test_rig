@@ -6,8 +6,11 @@
  */
 #include "encoder_abz.h"
 #include "uart.h"
+#include <math.h>
 
 EncoderABZ AM4096Q;
+
+SpeedPLL pll;
 
 extern UART_HandleTypeDef huart2;
 
@@ -59,4 +62,34 @@ void encoder_speed(EncoderABZ *enc, float dt, LPF *lp){
 
     enc->angular_velocity = LPF_update(lp, unfiltered_speed_rad);
 
+}
+
+
+void encoder_pll_init(EncoderABZ *enc, SpeedPLL *p)
+{
+    p->n     = enc->counter;
+    p->f     = 0.0f;
+    p->omega = 0.0f;
+    enc->angular_velocity = 0.0f;
+}
+
+
+void encoder_pll_update(EncoderABZ *enc, SpeedPLL *p, float dt, float wn)
+{
+    const float Kp = 1.4f * wn;      // 2 * 0.7 * wn
+    const float Ki = wn * wn;
+
+    // position error in counts (small, so float keeps full precision)
+    float err = (float)(enc->counter - p->n) - p->f;
+
+    p->omega += Ki * err * dt;                    // counts/s
+    p->f     += (p->omega + Kp * err) * dt;       // advance the estimated position
+
+    // move whole counts out of f so it stays small
+    float whole = floorf(p->f);
+    p->n += (int32_t)whole;
+    p->f -= whole;
+
+    // mechanical rad/s, the same units as before
+    enc->angular_velocity = p->omega * (6.283185f / 4096.0f);
 }

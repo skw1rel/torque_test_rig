@@ -8,6 +8,10 @@
 #include "PID_control.h"
 #include "config.h"
 
+#define SPEED_I_SEP   2.0f    // rad/s: only integrate when |error| is below this
+#define SPEED_I_FRAC  0.5f
+#define SPEED_I_LEAK   0.05f    // s, how quickly the integral drains outside the window
+
 PID pid;
 PID pid_vd;
 PID pid_vq;
@@ -24,37 +28,58 @@ void PID_init(PID *pid, float Kp, float Ki, float Kd, float out_min, float out_m
     pid->counter = 21; // initialise at wrap for nested loop logic, want to change later
 }
 
-float PID_calc_speed(float target, PID *pid, float dt, float measurement){
-
+//float PID_calc_speed(float target, PID *pid, float dt, float measurement){
+//
+//    float error = target - measurement;
+//
+//    // Proportional
+//    float P = pid->Kp * error;
+//
+//    // Integral
+//    pid->integral += error * dt;
+//    float I = pid->Ki * pid->integral;
+//
+//    // Derivative
+//    float D = pid->Kd * (error - pid->prev_error) / dt;
+//    pid->prev_error = error;
+//
+//    float output = P + I + D;
+//
+//    // Clamp and anti integral windup
+//    if (output > pid->out_max) {
+//        output = pid->out_max;
+//        pid->integral -= error * dt;
+//    } else if (output < pid->out_min) {
+//        output = pid->out_min;
+//        pid->integral -= error * dt;
+//    }
+//    // uncomment for uart useful code
+////    static uint8_t n = 0;
+////    if (++n >= 10) {
+////        n = 0;
+////        uart_print();      // measured speed, RPM
+////    }
+//    return output;
+//}
+float PID_calc_speed(float target, PID *pid, float dt, float measurement)
+{
     float error = target - measurement;
-
-    // Proportional
     float P = pid->Kp * error;
 
-    // Integral
-    pid->integral += error * dt;
-    float I = pid->Ki * pid->integral;
-
-    // Derivative
-    float D = pid->Kd * (error - pid->prev_error) / dt;
-    pid->prev_error = error;
-
-    float output = P + I + D;
-
-    // Clamp and anti integral windup
-    if (output > pid->out_max) {
-        output = pid->out_max;
-        pid->integral -= error * dt;
-    } else if (output < pid->out_min) {
-        output = pid->out_min;
-        pid->integral -= error * dt;
+    if (fabsf(error) < SPEED_I_SEP) {
+        pid->integral += error * dt;                       // normal integration
+    } else {
+        pid->integral -= pid->integral * (dt / SPEED_I_LEAK);   // bleed it off, don't freeze it
     }
-    // uncomment for uart useful code
-//    static uint8_t n = 0;
-//    if (++n >= 10) {
-//        n = 0;
-//        uart_print();      // measured speed, RPM
-//    }
+
+    float I_max = SPEED_I_FRAC * pid->out_max;
+    float I = pid->Ki * pid->integral;
+    if (I >  I_max) { I =  I_max; pid->integral =  I_max / pid->Ki; }
+    if (I < -I_max) { I = -I_max; pid->integral = -I_max / pid->Ki; }
+
+    float output = P + I;
+    if      (output > pid->out_max) output = pid->out_max;
+    else if (output < pid->out_min) output = pid->out_min;
     return output;
 }
 

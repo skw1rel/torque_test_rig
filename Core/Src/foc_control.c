@@ -12,7 +12,7 @@ uint32_t last_foc_time;
 
 FOC foc_maxon;
 
-#define POS_KP         10.0f     // (rad/s) per rad of error; start low
+#define POS_KP         25.0f     // (rad/s) per rad of error; start low
 #define POS_MAX_SPEED  5.0f     // rad/s limit; keep well below the voltage-limited speed
 #define POS_DEADBAND   0.003f
 
@@ -169,7 +169,6 @@ void foc_stepper(FOC *foc, BLDCMotor *motor, EncoderABZ *enc, LPF *lpf1, ParkCla
 
 	// get position encoder vals
 	encoder_update(enc);
-
 	// get speed inferred val (filtered using lpf)
 	//encoder_speed(enc, dt, lpf1);
 
@@ -253,8 +252,22 @@ void stepper_speed_foc(float target_speed, PID *pid_speed, FOC *foc, BLDCMotor *
 	static float target_Iq = 0;
 
 	if (pid_speed->counter > 10){
-		encoder_speed(enc, dt * 10, lpf1);
-		target_Iq = PID_calc_speed(target_speed, pid_speed, dt * 10, enc->angular_velocity);
+		encoder_pll_update(enc, &pll, dt * 10, PLL_WN);
+		//encoder_speed(enc, dt * 10, lpf1);
+
+
+		static float speed_ref = 0.0f;
+		static uint8_t ref_init = 0;
+		if (!ref_init) { speed_ref = enc->angular_velocity; ref_init = 1; }
+
+		float step = 300.0f * dt * 10;                       // 300 rad/s^2, since this block runs every 10 ticks
+		if      (target_speed > speed_ref + step) speed_ref += step;
+		else if (target_speed < speed_ref - step) speed_ref -= step;
+		else                                      speed_ref  = target_speed;
+
+
+
+		target_Iq = (speed_ref, pid_speed, dt * 10, enc->angular_velocity);
 		pid_speed->counter = 1;
 	}
 

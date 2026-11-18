@@ -32,7 +32,7 @@ Core/Src/filters.o: ../Core/Src/filters.c ../Core/Inc/PID_control.h \
  ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h \
  ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h \
  ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h \
- ../Core/Inc/filters.h ../Core/Inc/filters.h
+ ../Core/Inc/filters.h ../Core/Inc/config.h ../Core/Inc/filters.h
 ../Core/Inc/PID_control.h:
 ../Core/Inc/config.h:
 ../Core/Inc/encoder_abz.h:
@@ -69,4 +69,5 @@ Core/Src/filters.o: ../Core/Src/filters.c ../Core/Inc/PID_control.h \
 ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h:
 ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h:
 ../Core/Inc/filters.h:
+../Core/Inc/config.h:
 ../Core/Inc/filters.h:
