@@ -12,6 +12,10 @@ uint32_t last_foc_time;
 
 FOC foc_maxon;
 
+#define POS_KP         10.0f     // (rad/s) per rad of error; start low
+#define POS_MAX_SPEED  5.0f     // rad/s limit; keep well below the voltage-limited speed
+#define POS_DEADBAND   0.003f
+
 // need sorting every instance of dt
 
 void foc_bldc_init(FOC *foc, float vdff, float vqff, float idff, float iqff){
@@ -248,12 +252,56 @@ void stepper_speed_foc(float target_speed, PID *pid_speed, FOC *foc, BLDCMotor *
 
 	static float target_Iq = 0;
 
-	if (pid_speed->counter > 20){
-		encoder_speed(enc, dt * 20, lpf1);
-		target_Iq = PID_calc(target_speed, pid_speed, dt * 20, enc->angular_velocity);
+	if (pid_speed->counter > 10){
+		encoder_speed(enc, dt * 10, lpf1);
+		target_Iq = PID_calc_speed(target_speed, pid_speed, dt * 10, enc->angular_velocity);
+		pid_speed->counter = 1;
+	}
+
+
+	foc_stepper(foc, motor, enc, lpf1, pc, cs, pid_vd, pid_vq, target_Iq, Vbus, dt);
+	pid_speed->counter ++;
+	//GPIOB->ODR ^= GPIO_PIN_5; // testing sample rate purposes
+}
+//
+//float stepper_position_foc(float target_position, PID *pid_speed, FOC *foc, BLDCMotor *motor, EncoderABZ *enc, LPF *lpf1, ParkClarke *pc, CurrentSense *cs, PID *pid_vd, PID *pid_vq, float Vbus, float dt){
+//
+//	static float target_speed = 0;
+//
+//	if (pid_speed->counter > 200){
+//		enc->rad
+//		target_speed = PID_calc_speed(target_speed, pid_speed, dt * 200, enc->rad);
+//
+//	return target_speed
+//	}
+//}
+
+void stepper_position_foc(float target_pos, PID *pid_speed, FOC *foc, BLDCMotor *motor, EncoderABZ *enc, LPF *lpf1, ParkClarke *pc, CurrentSense *cs, PID *pid_vd, PID *pid_vq, float Vbus, float dt){
+
+	static float   target_Iq    = 0.0f;
+	static float   target_speed = 0.0f;   // held between position updates
+	static uint8_t pos_div      = 0;
+
+	if (pid_speed->counter > 10){
+
+		// outer loop: runs every 5th speed update (every 50 FOC ticks)
+		if (++pos_div >= 5){
+			pos_div = 0;
+
+			float pos_err = target_pos - enc->rad;
+			if (fabsf(pos_err) < POS_DEADBAND) pos_err = 0.0f;
+
+			target_speed = POS_KP * pos_err;
+			if (target_speed >  POS_MAX_SPEED) target_speed =  POS_MAX_SPEED;
+			if (target_speed < -POS_MAX_SPEED) target_speed = -POS_MAX_SPEED;
+		}
+
+		// middle loop: speed PI, every 10 FOC ticks as before
+		encoder_speed(enc, dt * 10, lpf1);
+		target_Iq = PID_calc_speed(target_speed, pid_speed, dt * 10, enc->angular_velocity);
 		pid_speed->counter = 1;
 	}
 
 	foc_stepper(foc, motor, enc, lpf1, pc, cs, pid_vd, pid_vq, target_Iq, Vbus, dt);
-	pid_speed->counter ++;
+	pid_speed->counter++;
 }

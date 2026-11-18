@@ -27,7 +27,7 @@
 #define nema17_inductance 0.003f // H
 #define nema17_npp 50 //
 #define nema17_Vnominal 12.0f // Vbus
-#define nema17_Imax 0.8f //
+#define nema17_Imax 2.1f //was 0.8
 #define nema17_phase_resistance 1.6f // ohms
 
 #define Valign 1.0f // heavily subject to change, was 0.15 for bldc

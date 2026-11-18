@@ -63,6 +63,7 @@
 /* USER CODE BEGIN PV */
   volatile int foc_flag;
   volatile uint32_t foc_overruns = 0;
+  volatile float target_pos = 6.0f;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -154,7 +155,8 @@ int main(void)
 
   /* ---- foc init ---- */
   ParkTransform_init(&pc);
-  LPF_init(&lp1, 0.5);
+//  LPF_init(&lp1, 0.2); //0.27
+  LPF_init(&lp1, 0.07); //0.136
   foc_bldc_init(&foc_maxon, 0, 0, 0, 0);
 
   /* ---- align rotor to the d-axis and store the electrical offset ---- */
@@ -164,7 +166,7 @@ int main(void)
   // Kp = L*w, Ki = R*w (w = 1000 rad/s); clamps +/-2 V until sign and offset are verified
   PID_init(&pid_vd, 3.0f, 1600.0f, 0.0f, -6.0f, 6.0f);
   PID_init(&pid_vq, 3.0f, 1600.0f, 0.0f, -6.0f, 6.0f);
-  PID_init(&pid_speed, 0.03f, 0.2f, 0.0f, -0.8f, 0.8f);
+  PID_init(&pid_speed, 0.05f, 1.1f, 0.0f, -2.1f, 2.1f); // 0.05 = kp. 1.1 = ki,
 
   foc_flag = 0;
 
@@ -182,14 +184,14 @@ int main(void)
 	    	//encoder_update(&AM4096Q);
 
 	    	//uart_print(AM4096Q.counter);
-	    	//uart_print(cs.raw_a);
+	    	uart_print(AM4096Q.angular_velocity * 100);
 	    	//uart_print_float(fabsf(cs.i_c));
 	    }
 
 	    if (foc_flag){
 	    	//foc_stepper(&foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, iq_target, nema17_Vnominal, dt_foc);
-	    	stepper_speed_foc(15.0f, &pid_speed, &foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, nema17_Vnominal, dt_foc);
-
+	    	//stepper_speed_foc(6.0f, &pid_speed, &foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, nema17_Vnominal, dt_foc);
+	    	stepper_position_foc(target_pos, &pid_speed, &foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, nema17_Vnominal, dt_foc);
 //	        static float ang = 0.0f;
 //	        const float V    = 1.0f;     // volts, about 0.6 A through 1.6 ohm
 //	        const float f_e  = 5.0f;     // electrical Hz (about 6 rpm for a 50 pole-pair stepper)

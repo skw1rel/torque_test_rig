@@ -23,8 +23,10 @@ extern PID pid; // speed pid1
 extern PID pid_vd;
 extern PID pid_vq;
 extern PID pid_speed;
+extern PID pid_pos;
 
 void PID_init(PID *pid, float Kp, float Ki, float Kd, float out_min, float out_max);
 float PID_calc(float target, PID *pid, float dt, float measurement);
+float PID_calc_speed(float target, PID *pid, float dt, float measurement);
 
 #endif /* INC_PID_CONTROL_H_ */

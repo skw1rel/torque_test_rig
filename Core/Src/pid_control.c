@@ -12,6 +12,7 @@ PID pid;
 PID pid_vd;
 PID pid_vq;
 PID pid_speed;
+PID pid_pos;
 
 // initialise pid constants and calculations
 void PID_init(PID *pid, float Kp, float Ki, float Kd, float out_min, float out_max)
@@ -23,7 +24,7 @@ void PID_init(PID *pid, float Kp, float Ki, float Kd, float out_min, float out_m
     pid->counter = 21; // initialise at wrap for nested loop logic, want to change later
 }
 
-float PID_calc(float target, PID *pid, float dt, float measurement){
+float PID_calc_speed(float target, PID *pid, float dt, float measurement){
 
     float error = target - measurement;
 
@@ -54,5 +55,39 @@ float PID_calc(float target, PID *pid, float dt, float measurement){
 //        n = 0;
 //        uart_print();      // measured speed, RPM
 //    }
+    return output;
+}
+
+float PID_calc(float target, PID *pid, float dt, float measurement)
+{
+    float error = target - measurement;
+
+    // proportional
+    float P = pid->Kp * error;
+
+    // integral: compute the candidate value, decide below whether to keep it
+    float integral_new = pid->integral + error * dt;
+    float I = pid->Ki * integral_new;
+
+    // derivative (skipped when Kd = 0)
+    float D = 0.0f;
+    if (pid->Kd != 0.0f) {
+        D = pid->Kd * (error - pid->prev_error) / dt;
+    }
+    pid->prev_error = error;
+
+    float output = P + I + D;
+
+    // clamp, with conditional integration (anti-windup)
+    if (output > pid->out_max) {
+        output = pid->out_max;
+        if (error < 0.0f) pid->integral = integral_new;   // error is unwinding it, so allow
+    } else if (output < pid->out_min) {
+        output = pid->out_min;
+        if (error > 0.0f) pid->integral = integral_new;   // same, other side
+    } else {
+        pid->integral = integral_new;                     // not saturated, integrate normally
+    }
+
     return output;
 }
