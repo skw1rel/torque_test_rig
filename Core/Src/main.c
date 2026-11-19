@@ -152,6 +152,7 @@ int main(void)
 
   /* ---- uart timing ---- */
   uint32_t last_uart_time = 0;
+  HAL_UART_Receive_IT(&huart2, &rx_char, 1);
 
   /* ---- foc init ---- */
   ParkTransform_init(&pc);
@@ -178,6 +179,7 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+	  uart_process_command();
 	    uint32_t current_time = HAL_GetTick(); // timer executes every x ms
 	    if (current_time - last_uart_time >= uart_reading_sampling_period)
 	    {
@@ -186,27 +188,15 @@ int main(void)
 	    	//encoder_update(&AM4096Q);
 
 	    	//uart_print(pc.Iq * 100);
-	    	uart_print(AM4096Q.angular_velocity * 100);
+	    	//uart_print(AM4096Q.angular_velocity * 100);
 	    	//uart_print_float(fabsf(cs.i_c));
 	    }
 
 	    if (foc_flag){
 	    	//foc_stepper(&foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, iq_target, nema17_Vnominal, dt_foc);
 	    	//stepper_speed_foc(6.0f, &pid_speed, &foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, nema17_Vnominal, dt_foc);
-	    	stepper_position_foc(target_pos, &pid_speed, &foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, nema17_Vnominal, dt_foc);
-//	        static float ang = 0.0f;
-//	        const float V    = 1.0f;     // volts, about 0.6 A through 1.6 ohm
-//	        const float f_e  = 5.0f;     // electrical Hz (about 6 rpm for a 50 pole-pair stepper)
-//
-//	        ang += 6.2831853f * f_e * dt_foc;
-//	        if (ang > 6.2831853f) ang -= 6.2831853f;
-//
-//	        pc.v_a = V * cosf(ang);     // coil A
-//	        pc.v_b = V * sinf(ang);     // coil B
-//	        pc.v_c = 0.0f;              // common leg at 50%
-
-//	    	pc.v_a = 0.0f;  pc.v_b = 1.0f;  pc.v_c = 0.0f;
-//	        spwm_update(&maxon, &pc, 6.0f);
+	    	//stepper_position_foc(target_pos, &pid_speed, &foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, nema17_Vnominal, dt_foc);
+	    	stepper_position_foc(position_command, &pid_speed, &foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, nema17_Vnominal, dt_foc);
 	    	foc_flag = 0;
 	    }
     /* USER CODE END WHILE */

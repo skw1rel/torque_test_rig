@@ -7,6 +7,8 @@
 
 
 #include "uart.h"
+#include <stdlib.h>
+#include <string.h>
 //#include "config.h"
 
 //#define UART_BUFFER_SIZE 50
@@ -17,6 +19,8 @@ uint8_t rx_char = 0;
 volatile char command_buffer[UART_BUFFER_SIZE];
 volatile uint8_t command_index = 0;
 volatile int command_flag = 0;
+
+volatile float position_command = 0.0f;
 
 // UART callback function, form string using command sent using UART
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
@@ -55,4 +59,26 @@ void uart_print_float(float val)
     val = (uint32_t)val;
     int len = sprintf(buf, "%ld\r\n", (long)val);
     HAL_UART_Transmit(&huart2, (uint8_t *)buf, len, HAL_MAX_DELAY);
+}
+
+void uart_process_command(void)
+{
+    if (!command_flag) return;
+
+    // copy out so the ISR can't overwrite it mid-parse
+    char local[UART_BUFFER_SIZE];
+    __disable_irq();
+    strncpy(local, (const char *)command_buffer, UART_BUFFER_SIZE);
+    command_flag = 0;
+    __enable_irq();
+    local[UART_BUFFER_SIZE - 1] = '\0';
+
+    char *end;
+    float val = strtof(local, &end);
+
+    if (end != local)               // at least one number was parsed
+    {
+        position_command = val;
+        uart_print_float(val);      // echo back (optional, as value*1000)
+    }
 }

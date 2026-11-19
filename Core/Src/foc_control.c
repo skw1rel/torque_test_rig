@@ -12,8 +12,8 @@ uint32_t last_foc_time;
 
 FOC foc_maxon;
 
-#define POS_KP         25.0f     // (rad/s) per rad of error; start low
-#define POS_MAX_SPEED  5.0f     // rad/s limit; keep well below the voltage-limited speed
+#define POS_KP         60.0f     // (rad/s) per rad of error; start low 25 worked
+#define POS_MAX_SPEED  10.0f     // rad/s limit; keep well below the voltage-limited speed
 #define POS_DEADBAND   0.003f
 
 // need sorting every instance of dt
