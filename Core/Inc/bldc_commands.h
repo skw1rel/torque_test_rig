@@ -48,6 +48,7 @@ typedef struct {
 
 
 extern BLDCMotor maxon;
+extern BLDCMotor nema17;
 
 void bldc_init(BLDCMotor *motor, int num_pp, float L, float R, float V, float I, TIM_HandleTypeDef *pwm_timer, TIM_HandleTypeDef *update_timer,
         		uint32_t ch_a, uint32_t ch_b, uint32_t ch_c, GPIO_TypeDef *en_port, uint16_t en_pins);

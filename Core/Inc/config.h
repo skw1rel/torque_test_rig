@@ -8,51 +8,40 @@
 #ifndef INC_CONFIG_H_
 #define INC_CONFIG_H_
 
-// Maxon ECX B789F0EC4747 parameters
-#define maxon_inductance 0.00000489f // 0.00978 mH according to data sheet, hope this is right
-#define maxon_npp 1 //
-#define maxon_Vnominal 6.0f // 18V, Vbus
-#define maxon_Imax 0.8f // 6.28A
-#define maxon_phase_resistance 0.0665f // ohms
+/* FOC parameters */
 
-// nema 11 parameters
+// FeedForwards
+#define FF_vd 0.0f
+#define FF_vq 0.0f
 
-#define nema11_inductance 0.004f // H
-#define nema11_npp 50 //
-#define nema11_Vnominal 6.0f // Vbus
-#define nema11_Imax 0.5f //
-#define nema11_phase_resistance 5.6f // ohms
+#define FF_id 0.0f
+#define FF_iq 0.0f
 
-// nema 17 parameters
-#define nema17_inductance 0.003f // H
-#define nema17_npp 50 //
-#define nema17_Vnominal 12.0f // Vbus
-#define nema17_Imax 2.1f //was 0.8
-#define nema17_phase_resistance 1.6f // ohms
+// FOC PI constants
+#define kp_current 3.0f // proportional feedback constant
+#define ki_current 1600.0f // integral feedback constant
+#define kd_current 0.0f // derivative feedback constant, keep at 0
 
-#define Valign 1.0f // heavily subject to change, was 0.15 for bldc
+#define dt_foc 0.00005f // 20khz, same as pwm frequency
+#define iq_target 0.2f // target for testing purely current control (uncascaded), -0.03f attempt for bldc
 
-// FOC parameters
-#define FF_Vd_maxon 0
-#define FF_Vq_maxon 0
+/* cascaded loop parameters */
 
-#define FF_Id_maxon 0
-#define FF_Iq_maxon 0
+// Speed PID constants
+#define kp_speed 0.05f
+#define ki_speed 1.0f
+#define kd_speed 0.0f
 
-// foc pid
-#define pdpid 1
-#define idpid 100
-#define ddpid 0
-#define id_target 0.0f
+// position PID constants
+#define kp_position 50.0f
+#define ki_position 0.0f
+#define kd_position 0.0f
 
-#define pqpid 10
-#define iqpid 1
-#define dqpid 0
-#define iq_target 0.2f // -0.03f attempt for bldc
+/* filters */
+#define PLL_WN  314.0f
+#define LP_alpha 0.07f
 
-#define dt_foc 0.00005f
-
-// BLDC movement
+// BLDC movement, do not need to worry about these any more i dont believe
 #define PHASE_SHIFT     (TWO_PI / 3.0f) // eg 120 degrees between phases on bldc, in radians
 #define BLDC_ARR        8499.0f   // matches MX_TIM1_Init
 #define BLDC_UPDATE_HZ  10000.0f  // TIM3: 170 MHz / 170 / 100 = 10 kHz
@@ -76,6 +65,34 @@
 #define UART_BUFFER_SIZE 50
 #define uart_reading_sampling_period 50 // period in ms
 
-#define PLL_WN  314.0f
+
+
+
+
+/* DIFFERENT MOTOR PARAMETERS */
+
+// Maxon ECX B789F0EC4747 parameters
+#define maxon_inductance 0.00000489f // 0.00978 mH according to data sheet, hope this is right
+#define maxon_npp 1 //
+#define maxon_Vnominal 6.0f // 18V, Vbus
+#define maxon_Imax 0.8f // 6.28A
+#define maxon_phase_resistance 0.0665f // ohms
+
+// nema 11 parameters
+
+#define nema11_inductance 0.004f // H
+#define nema11_npp 50 //
+#define nema11_Vnominal 6.0f // Vbus
+#define nema11_Imax 0.5f //
+#define nema11_phase_resistance 5.6f // ohms
+
+// nema 17 parameters
+#define nema17_inductance 0.003f // H
+#define nema17_npp 50 //
+#define nema17_Vnominal 12.0f // Vbus
+#define nema17_Imax 2.1f //was 0.8
+#define nema17_phase_resistance 1.6f // ohms
+
+#define Valign 1.0f // heavily subject to change, was 0.15 for bldc
 
 #endif /* INC_CONFIG_H_ */

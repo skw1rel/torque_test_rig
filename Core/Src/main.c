@@ -117,7 +117,7 @@ int main(void)
 //  bldc_init(&maxon, maxon_npp, maxon_inductance, maxon_phase_resistance, maxon_Vnominal, maxon_Imax,
 //            &htim1, &htim3, TIM_CHANNEL_1, TIM_CHANNEL_2, TIM_CHANNEL_3,
 //            GPIOA, GPIO_PIN_5 | GPIO_PIN_6 | GPIO_PIN_7);
-  bldc_init(&maxon, nema17_npp, nema17_inductance, nema17_phase_resistance, nema17_Vnominal, nema17_Imax,
+  bldc_init(&nema17, nema17_npp, nema17_inductance, nema17_phase_resistance, nema17_Vnominal, nema17_Imax,
             &htim1, &htim3, TIM_CHANNEL_1, TIM_CHANNEL_2, TIM_CHANNEL_3,
             GPIOA, GPIO_PIN_5 | GPIO_PIN_6 | GPIO_PIN_7);
 
@@ -129,13 +129,13 @@ int main(void)
 
   /* ---- zero-current offset capture ---- */
   // all three legs at 50% BEFORE the bridge is enabled, so no coil sees any voltage
-  uint32_t mid = (uint32_t)(maxon.arr * 0.5f);
+  uint32_t mid = (uint32_t)(nema17.arr * 0.5f);
   __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, mid);
   __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_2, mid);
   __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_3, mid);
   __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_4, 8299);
 
-  bldc_start(&maxon);                         // enables bridge, starts PWM and TIM3
+  bldc_start(&nema17);                         // enables bridge, starts PWM and TIM3
   HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_4);   // starts the ADC trigger
 
   HAL_Delay(50);                              // let outputs and current settle
@@ -157,21 +157,22 @@ int main(void)
   /* ---- foc init ---- */
   ParkTransform_init(&pc);
 //  LPF_init(&lp1, 0.2); //0.27
-  LPF_init(&lp1, 0.07); //0.136
-  foc_bldc_init(&foc_maxon, 0, 0, 0, 0);
+  LPF_init(&lp1, LP_alpha); //0.136 previously worked at 6 rad/s
+  foc_bldc_init(&foc_nema17, FF_vd, FF_vq, FF_id, FF_iq);
 
   /* ---- align rotor to the d-axis and store the electrical offset ---- */
-  foc_stepper_align(&maxon, &AM4096Q, &pc, nema17_Vnominal, Valign);
+  foc_stepper_align(&nema17, &AM4096Q, &pc, nema17_Vnominal, Valign);
 
   /* ---- PIDs: init AFTER the alignment so the integrators start at zero ---- */
-  // Kp = L*w, Ki = R*w (w = 1000 rad/s); clamps +/-2 V until sign and offset are verified
-  PID_init(&pid_vd, 3.0f, 1600.0f, 0.0f, -6.0f, 6.0f);
-  PID_init(&pid_vq, 3.0f, 1600.0f, 0.0f, -6.0f, 6.0f);
-  PID_init(&pid_speed, 0.05f, 1.0f, 0.0f, -2.1f, 2.1f); // 0.05 = kp. 1.1 = ki,
 
-  encoder_update(&AM4096Q);
-  encoder_pll_init(&AM4096Q, &pll);
-  foc_flag = 0;
+  // Kp = L*w, Ki = R*w (w = 1000 rad/s); clamps +/-2 V until sign and offset are verified
+  PID_init(&pid_vd, kp_current, ki_current, kd_current, -(nema17_Vnominal * 0.5), (nema17_Vnominal * 0.5)); // 0.5 multiplier because we want half the supply voltage
+  PID_init(&pid_vq, kp_current, ki_current, kd_current, -(nema17_Vnominal * 0.5), (nema17_Vnominal * 0.5)); // 0.5 multiplier because we want half the supply voltage
+  PID_init(&pid_speed, kp_speed, ki_speed, kd_speed, -nema17_Imax, nema17_Imax);
+
+  encoder_update(&AM4096Q); // update encoder essential for PLL initialisation
+  encoder_pll_init(&AM4096Q, &pll); // sets up Phase Locked Loop for measured speed estimation
+  foc_flag = 0; // interrupt flag initialisation for foc control function
 
   /* USER CODE END 2 */
 
@@ -179,26 +180,30 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+	  /* uart, comment in/out as needed */
 	  uart_process_command();
-	    uint32_t current_time = HAL_GetTick(); // timer executes every x ms
-	    if (current_time - last_uart_time >= uart_reading_sampling_period)
-	    {
-	    	last_uart_time = current_time;
+	  uint32_t current_time = HAL_GetTick(); // timer executes every x ms
+	  if (current_time - last_uart_time >= uart_reading_sampling_period) {
+		  last_uart_time = current_time;
 
 	    	//encoder_update(&AM4096Q);
 
 	    	//uart_print(pc.Iq * 100);
 	    	//uart_print(AM4096Q.angular_velocity * 100);
 	    	//uart_print_float(fabsf(cs.i_c));
-	    }
+	  	  }
 
-	    if (foc_flag){
+
+	  /* control updates */
+	  if (foc_flag){
 	    	//foc_stepper(&foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, iq_target, nema17_Vnominal, dt_foc);
 	    	//stepper_speed_foc(6.0f, &pid_speed, &foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, nema17_Vnominal, dt_foc);
 	    	//stepper_position_foc(target_pos, &pid_speed, &foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, nema17_Vnominal, dt_foc);
-	    	stepper_position_foc(position_command, &pid_speed, &foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, nema17_Vnominal, dt_foc);
+	    	stepper_position_foc(position_command, &pid_speed, &foc_nema17, &nema17, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, nema17_Vnominal, dt_foc);
 	    	foc_flag = 0;
 	    }
+
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

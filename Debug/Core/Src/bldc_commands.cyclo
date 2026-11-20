@@ -1,8 +1,8 @@
-../Core/Src/bldc_commands.c:26:6:bldc_init	1
-../Core/Src/bldc_commands.c:63:6:bldc_direction	4
-../Core/Src/bldc_commands.c:79:6:bldc_speed	3
-../Core/Src/bldc_commands.c:89:6:bldc_amplitude	3
-../Core/Src/bldc_commands.c:98:6:bldc_start	1
-../Core/Src/bldc_commands.c:114:6:bldc_stop	1
-../Core/Src/bldc_commands.c:125:6:bldc_update	19
-../Core/Src/bldc_commands.c:147:6:spwm_update	23
+../Core/Src/bldc_commands.c:27:6:bldc_init	1
+../Core/Src/bldc_commands.c:64:6:bldc_direction	4
+../Core/Src/bldc_commands.c:80:6:bldc_speed	3
+../Core/Src/bldc_commands.c:90:6:bldc_amplitude	3
+../Core/Src/bldc_commands.c:99:6:bldc_start	1
+../Core/Src/bldc_commands.c:115:6:bldc_stop	1
+../Core/Src/bldc_commands.c:126:6:bldc_update	19
+../Core/Src/bldc_commands.c:148:6:spwm_update	23

@@ -11,12 +11,13 @@
 uint32_t last_foc_time;
 
 FOC foc_maxon;
+FOC foc_nema17;
 
-#define POS_KP         60.0f     // (rad/s) per rad of error; start low 25 worked
-#define POS_MAX_SPEED  10.0f     // rad/s limit; keep well below the voltage-limited speed
+#define POS_KP         100.0f     // (rad/s) per rad of error; start low 25 worked
+#define POS_MAX_SPEED  6.0f     // rad/s limit; keep well below the voltage-limited speed
 #define POS_DEADBAND   0.003f
 
-// need sorting every instance of dt
+// init command for both stepper and bldc
 
 void foc_bldc_init(FOC *foc, float vdff, float vqff, float idff, float iqff){
     foc->FF_Vd = vdff;

@@ -21,31 +21,31 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   CONTENTS, ALLOC, LOAD, READONLY, DATA
   8 .data         000001d4  20000000  0801079c  00012000  2**2
                   CONTENTS, ALLOC, LOAD, DATA
-  9 .bss          00000574  200001d4  08010970  000121d4  2**2
+  9 .bss          000005c4  200001d4  08010970  000121d4  2**2
                   ALLOC
- 10 ._user_heap_stack 00000600  20000748  08010970  00012748  2**0
+ 10 ._user_heap_stack 00000600  20000798  08010970  00012798  2**0
                   ALLOC
  11 .ARM.attributes 00000030  00000000  00000000  000121d4  2**0
                   CONTENTS, READONLY
- 12 .debug_info   0001fefe  00000000  00000000  00012204  2**0
+ 12 .debug_info   0001ff28  00000000  00000000  00012204  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 13 .debug_abbrev 00004343  00000000  00000000  00032102  2**0
+ 13 .debug_abbrev 00004347  00000000  00000000  0003212c  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 14 .debug_aranges 000017c8  00000000  00000000  00036448  2**3
+ 14 .debug_aranges 000017c8  00000000  00000000  00036478  2**3
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 15 .debug_rnglists 0000124e  00000000  00000000  00037c10  2**0
+ 15 .debug_rnglists 0000124e  00000000  00000000  00037c40  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 16 .debug_macro  0002b7d2  00000000  00000000  00038e5e  2**0
+ 16 .debug_macro  0002b7e4  00000000  00000000  00038e8e  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 17 .debug_line   00020bf9  00000000  00000000  00064630  2**0
+ 17 .debug_line   00020bfb  00000000  00000000  00064672  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 18 .debug_str    00115b29  00000000  00000000  00085229  2**0
+ 18 .debug_str    00115b87  00000000  00000000  0008526d  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 19 .comment      00000043  00000000  00000000  0019ad52  2**0
+ 19 .comment      00000043  00000000  00000000  0019adf4  2**0
                   CONTENTS, READONLY
- 20 .debug_frame  00007494  00000000  00000000  0019ad98  2**2
+ 20 .debug_frame  00007494  00000000  00000000  0019ae38  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 21 .debug_line_str 0000005b  00000000  00000000  001a222c  2**0
+ 21 .debug_line_str 0000005b  00000000  00000000  001a22cc  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
 
 Disassembly of section .text:
@@ -2777,7 +2777,7 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
  8001ac2:	bf00      	nop
  8001ac4:	50000100 	.word	0x50000100
  8001ac8:	200001f0 	.word	0x200001f0
- 8001acc:	2000031c 	.word	0x2000031c
+ 8001acc:	2000036c 	.word	0x2000036c
  8001ad0:	bb42bdae 	.word	0xbb42bdae
 
 08001ad4 <encoder_init>:
@@ -3113,10 +3113,10 @@ float LPF_update(LPF *lp, float x)
  8001d28:	4770      	bx	lr
 
 08001d2a <foc_bldc_init>:
-#define POS_MAX_SPEED  10.0f     // rad/s limit; keep well below the voltage-limited speed
+#define POS_MAX_SPEED  6.0f     // rad/s limit; keep well below the voltage-limited speed
 #define POS_DEADBAND   0.003f
 
-// need sorting every instance of dt
+// init command for both stepper and bldc
 
 void foc_bldc_init(FOC *foc, float vdff, float vqff, float idff, float iqff){
  8001d2a:	b480      	push	{r7}
@@ -3585,7 +3585,7 @@ void stepper_position_foc(float target_pos, PID *pid_speed, FOC *foc, BLDCMotor 
 			if (target_speed >  POS_MAX_SPEED) target_speed =  POS_MAX_SPEED;
  8002098:	4b34      	ldr	r3, [pc, #208]	@ (800216c <stepper_position_foc+0x150>)
  800209a:	edd3 7a00 	vldr	s15, [r3]
- 800209e:	eeb2 7a04 	vmov.f32	s14, #36	@ 0x41200000  10.0
+ 800209e:	eeb1 7a08 	vmov.f32	s14, #24	@ 0x40c00000  6.0
  80020a2:	eef4 7ac7 	vcmpe.f32	s15, s14
  80020a6:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
  80020aa:	dd02      	ble.n	80020b2 <stepper_position_foc+0x96>
@@ -3595,7 +3595,7 @@ void stepper_position_foc(float target_pos, PID *pid_speed, FOC *foc, BLDCMotor 
 			if (target_speed < -POS_MAX_SPEED) target_speed = -POS_MAX_SPEED;
  80020b2:	4b2e      	ldr	r3, [pc, #184]	@ (800216c <stepper_position_foc+0x150>)
  80020b4:	edd3 7a00 	vldr	s15, [r3]
- 80020b8:	eeba 7a04 	vmov.f32	s14, #164	@ 0xc1200000 -10.0
+ 80020b8:	eeb9 7a08 	vmov.f32	s14, #152	@ 0xc0c00000 -6.0
  80020bc:	eef4 7ac7 	vcmpe.f32	s15, s14
  80020c0:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
  80020c4:	d502      	bpl.n	80020cc <stepper_position_foc+0xb0>
@@ -3666,13 +3666,13 @@ void stepper_position_foc(float target_pos, PID *pid_speed, FOC *foc, BLDCMotor 
  800215a:	46bd      	mov	sp, r7
  800215c:	bd80      	pop	{r7, pc}
  800215e:	bf00      	nop
- 8002160:	20000388 	.word	0x20000388
+ 8002160:	200003d8 	.word	0x200003d8
  8002164:	3b449ba6 	.word	0x3b449ba6
- 8002168:	42700000 	.word	0x42700000
- 800216c:	2000038c 	.word	0x2000038c
- 8002170:	41200000 	.word	0x41200000
- 8002174:	c1200000 	.word	0xc1200000
- 8002178:	20000390 	.word	0x20000390
+ 8002168:	42c80000 	.word	0x42c80000
+ 800216c:	200003dc 	.word	0x200003dc
+ 8002170:	40c00000 	.word	0x40c00000
+ 8002174:	c0c00000 	.word	0xc0c00000
+ 8002178:	200003e0 	.word	0x200003e0
 
 0800217c <MX_GPIO_Init>:
         * Output
@@ -3849,7 +3849,7 @@ int main(void)
 //  bldc_init(&maxon, maxon_npp, maxon_inductance, maxon_phase_resistance, maxon_Vnominal, maxon_Imax,
 //            &htim1, &htim3, TIM_CHANNEL_1, TIM_CHANNEL_2, TIM_CHANNEL_3,
 //            GPIOA, GPIO_PIN_5 | GPIO_PIN_6 | GPIO_PIN_7);
-  bldc_init(&maxon, nema17_npp, nema17_inductance, nema17_phase_resistance, nema17_Vnominal, nema17_Imax,
+  bldc_init(&nema17, nema17_npp, nema17_inductance, nema17_phase_resistance, nema17_Vnominal, nema17_Imax,
  800227e:	23e0      	movs	r3, #224	@ 0xe0
  8002280:	9304      	str	r3, [sp, #16]
  8002282:	f04f 4390 	mov.w	r3, #1207959552	@ 0x48000000
@@ -3890,7 +3890,7 @@ int main(void)
 
   /* ---- zero-current offset capture ---- */
   // all three legs at 50% BEFORE the bridge is enabled, so no coil sees any voltage
-  uint32_t mid = (uint32_t)(maxon.arr * 0.5f);
+  uint32_t mid = (uint32_t)(nema17.arr * 0.5f);
  80022cc:	4b66      	ldr	r3, [pc, #408]	@ (8002468 <main+0x214>)
  80022ce:	edd3 7a0b 	vldr	s15, [r3, #44]	@ 0x2c
  80022d2:	eeb6 7a00 	vmov.f32	s14, #96	@ 0x3f000000  0.5
@@ -3919,7 +3919,7 @@ int main(void)
  8002300:	f242 026b 	movw	r2, #8299	@ 0x206b
  8002304:	641a      	str	r2, [r3, #64]	@ 0x40
 
-  bldc_start(&maxon);                         // enables bridge, starts PWM and TIM3
+  bldc_start(&nema17);                         // enables bridge, starts PWM and TIM3
  8002306:	4858      	ldr	r0, [pc, #352]	@ (8002468 <main+0x214>)
  8002308:	f7ff f964 	bl	80015d4 <bldc_start>
   HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_4);   // starts the ADC trigger
@@ -3980,11 +3980,11 @@ int main(void)
  800235e:	484b      	ldr	r0, [pc, #300]	@ (800248c <main+0x238>)
  8002360:	f000 f926 	bl	80025b0 <ParkTransform_init>
 //  LPF_init(&lp1, 0.2); //0.27
-  LPF_init(&lp1, 0.07); //0.136
+  LPF_init(&lp1, LP_alpha); //0.136 previously worked at 6 rad/s
  8002364:	ed9f 0a4a 	vldr	s0, [pc, #296]	@ 8002490 <main+0x23c>
  8002368:	484a      	ldr	r0, [pc, #296]	@ (8002494 <main+0x240>)
  800236a:	f7ff fc82 	bl	8001c72 <LPF_init>
-  foc_bldc_init(&foc_maxon, 0, 0, 0, 0);
+  foc_bldc_init(&foc_nema17, FF_vd, FF_vq, FF_id, FF_iq);
  800236e:	eddf 1a4a 	vldr	s3, [pc, #296]	@ 8002498 <main+0x244>
  8002372:	ed9f 1a49 	vldr	s2, [pc, #292]	@ 8002498 <main+0x244>
  8002376:	eddf 0a48 	vldr	s1, [pc, #288]	@ 8002498 <main+0x244>
@@ -3993,7 +3993,7 @@ int main(void)
  8002380:	f7ff fcd3 	bl	8001d2a <foc_bldc_init>
 
   /* ---- align rotor to the d-axis and store the electrical offset ---- */
-  foc_stepper_align(&maxon, &AM4096Q, &pc, nema17_Vnominal, Valign);
+  foc_stepper_align(&nema17, &AM4096Q, &pc, nema17_Vnominal, Valign);
  8002384:	eef7 0a00 	vmov.f32	s1, #112	@ 0x3f800000  1.0
  8002388:	eeb2 0a08 	vmov.f32	s0, #40	@ 0x41400000  12.0
  800238c:	4a3f      	ldr	r2, [pc, #252]	@ (800248c <main+0x238>)
@@ -4002,8 +4002,9 @@ int main(void)
  8002392:	f7ff fce9 	bl	8001d68 <foc_stepper_align>
 
   /* ---- PIDs: init AFTER the alignment so the integrators start at zero ---- */
+
   // Kp = L*w, Ki = R*w (w = 1000 rad/s); clamps +/-2 V until sign and offset are verified
-  PID_init(&pid_vd, 3.0f, 1600.0f, 0.0f, -6.0f, 6.0f);
+  PID_init(&pid_vd, kp_current, ki_current, kd_current, -(nema17_Vnominal * 0.5), (nema17_Vnominal * 0.5)); // 0.5 multiplier because we want half the supply voltage
  8002396:	eeb1 2a08 	vmov.f32	s4, #24	@ 0x40c00000  6.0
  800239a:	eef9 1a08 	vmov.f32	s3, #152	@ 0xc0c00000 -6.0
  800239e:	ed9f 1a3e 	vldr	s2, [pc, #248]	@ 8002498 <main+0x244>
@@ -4011,7 +4012,7 @@ int main(void)
  80023a6:	eeb0 0a08 	vmov.f32	s0, #8	@ 0x40400000  3.0
  80023aa:	483e      	ldr	r0, [pc, #248]	@ (80024a4 <main+0x250>)
  80023ac:	f000 f9c6 	bl	800273c <PID_init>
-  PID_init(&pid_vq, 3.0f, 1600.0f, 0.0f, -6.0f, 6.0f);
+  PID_init(&pid_vq, kp_current, ki_current, kd_current, -(nema17_Vnominal * 0.5), (nema17_Vnominal * 0.5)); // 0.5 multiplier because we want half the supply voltage
  80023b0:	eeb1 2a08 	vmov.f32	s4, #24	@ 0x40c00000  6.0
  80023b4:	eef9 1a08 	vmov.f32	s3, #152	@ 0xc0c00000 -6.0
  80023b8:	ed9f 1a37 	vldr	s2, [pc, #220]	@ 8002498 <main+0x244>
@@ -4019,7 +4020,7 @@ int main(void)
  80023c0:	eeb0 0a08 	vmov.f32	s0, #8	@ 0x40400000  3.0
  80023c4:	4838      	ldr	r0, [pc, #224]	@ (80024a8 <main+0x254>)
  80023c6:	f000 f9b9 	bl	800273c <PID_init>
-  PID_init(&pid_speed, 0.05f, 1.0f, 0.0f, -2.1f, 2.1f); // 0.05 = kp. 1.1 = ki,
+  PID_init(&pid_speed, kp_speed, ki_speed, kd_speed, -nema17_Imax, nema17_Imax);
  80023ca:	ed9f 2a24 	vldr	s4, [pc, #144]	@ 800245c <main+0x208>
  80023ce:	eddf 1a37 	vldr	s3, [pc, #220]	@ 80024ac <main+0x258>
  80023d2:	ed9f 1a31 	vldr	s2, [pc, #196]	@ 8002498 <main+0x244>
@@ -4028,43 +4029,42 @@ int main(void)
  80023de:	4835      	ldr	r0, [pc, #212]	@ (80024b4 <main+0x260>)
  80023e0:	f000 f9ac 	bl	800273c <PID_init>
 
-  encoder_update(&AM4096Q);
+  encoder_update(&AM4096Q); // update encoder essential for PLL initialisation
  80023e4:	4826      	ldr	r0, [pc, #152]	@ (8002480 <main+0x22c>)
  80023e6:	f7ff fba7 	bl	8001b38 <encoder_update>
-  encoder_pll_init(&AM4096Q, &pll);
+  encoder_pll_init(&AM4096Q, &pll); // sets up Phase Locked Loop for measured speed estimation
  80023ea:	4933      	ldr	r1, [pc, #204]	@ (80024b8 <main+0x264>)
  80023ec:	4824      	ldr	r0, [pc, #144]	@ (8002480 <main+0x22c>)
  80023ee:	f7ff fc25 	bl	8001c3c <encoder_pll_init>
-  foc_flag = 0;
+  foc_flag = 0; // interrupt flag initialisation for foc control function
  80023f2:	4b32      	ldr	r3, [pc, #200]	@ (80024bc <main+0x268>)
  80023f4:	2200      	movs	r2, #0
  80023f6:	601a      	str	r2, [r3, #0]
-
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
+	  /* uart, comment in/out as needed */
 	  uart_process_command();
  80023f8:	f000 ff50 	bl	800329c <uart_process_command>
-	    uint32_t current_time = HAL_GetTick(); // timer executes every x ms
+	  uint32_t current_time = HAL_GetTick(); // timer executes every x ms
  80023fc:	f001 f8c0 	bl	8003580 <HAL_GetTick>
  8002400:	6078      	str	r0, [r7, #4]
-	    if (current_time - last_uart_time >= uart_reading_sampling_period)
+	  if (current_time - last_uart_time >= uart_reading_sampling_period) {
  8002402:	687a      	ldr	r2, [r7, #4]
  8002404:	68fb      	ldr	r3, [r7, #12]
  8002406:	1ad3      	subs	r3, r2, r3
  8002408:	2b31      	cmp	r3, #49	@ 0x31
  800240a:	d901      	bls.n	8002410 <main+0x1bc>
-	    {
-	    	last_uart_time = current_time;
+		  last_uart_time = current_time;
  800240c:	687b      	ldr	r3, [r7, #4]
  800240e:	60fb      	str	r3, [r7, #12]
-	    	//uart_print(pc.Iq * 100);
-	    	//uart_print(AM4096Q.angular_velocity * 100);
 	    	//uart_print_float(fabsf(cs.i_c));
-	    }
+	  	  }
 
-	    if (foc_flag){
+
+	  /* control updates */
+	  if (foc_flag){
  8002410:	4b2a      	ldr	r3, [pc, #168]	@ (80024bc <main+0x268>)
  8002412:	681b      	ldr	r3, [r3, #0]
  8002414:	2b00      	cmp	r3, #0
@@ -4072,7 +4072,7 @@ int main(void)
 	    	//foc_stepper(&foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, iq_target, nema17_Vnominal, dt_foc);
 	    	//stepper_speed_foc(6.0f, &pid_speed, &foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, nema17_Vnominal, dt_foc);
 	    	//stepper_position_foc(target_pos, &pid_speed, &foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, nema17_Vnominal, dt_foc);
-	    	stepper_position_foc(position_command, &pid_speed, &foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, nema17_Vnominal, dt_foc);
+	    	stepper_position_foc(position_command, &pid_speed, &foc_nema17, &nema17, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, nema17_Vnominal, dt_foc);
  8002418:	4b29      	ldr	r3, [pc, #164]	@ (80024c0 <main+0x26c>)
  800241a:	edd3 7a00 	vldr	s15, [r3]
  800241e:	4b22      	ldr	r3, [pc, #136]	@ (80024a8 <main+0x254>)
@@ -4100,34 +4100,34 @@ int main(void)
   {
  8002450:	e7d2      	b.n	80023f8 <main+0x1a4>
  8002452:	bf00      	nop
- 8002454:	200004d8 	.word	0x200004d8
- 8002458:	20000440 	.word	0x20000440
+ 8002454:	20000528 	.word	0x20000528
+ 8002458:	20000490 	.word	0x20000490
  800245c:	40066666 	.word	0x40066666
  8002460:	3fcccccd 	.word	0x3fcccccd
  8002464:	3b449ba6 	.word	0x3b449ba6
- 8002468:	200002cc 	.word	0x200002cc
+ 8002468:	2000031c 	.word	0x2000031c
  800246c:	200001f0 	.word	0x200001f0
  8002470:	2000025c 	.word	0x2000025c
- 8002474:	2000031c 	.word	0x2000031c
+ 8002474:	2000036c 	.word	0x2000036c
  8002478:	0800ff40 	.word	0x0800ff40
- 800247c:	2000048c 	.word	0x2000048c
- 8002480:	20000344 	.word	0x20000344
- 8002484:	20000524 	.word	0x20000524
- 8002488:	20000564 	.word	0x20000564
- 800248c:	2000039c 	.word	0x2000039c
+ 800247c:	200004dc 	.word	0x200004dc
+ 8002480:	20000394 	.word	0x20000394
+ 8002484:	20000574 	.word	0x20000574
+ 8002488:	200005b4 	.word	0x200005b4
+ 800248c:	200003ec 	.word	0x200003ec
  8002490:	3d8f5c29 	.word	0x3d8f5c29
- 8002494:	2000036c 	.word	0x2000036c
+ 8002494:	200003bc 	.word	0x200003bc
  8002498:	00000000 	.word	0x00000000
- 800249c:	20000378 	.word	0x20000378
+ 800249c:	200003c8 	.word	0x200003c8
  80024a0:	44c80000 	.word	0x44c80000
- 80024a4:	200003dc 	.word	0x200003dc
- 80024a8:	200003fc 	.word	0x200003fc
+ 80024a4:	2000042c 	.word	0x2000042c
+ 80024a8:	2000044c 	.word	0x2000044c
  80024ac:	c0066666 	.word	0xc0066666
  80024b0:	3d4ccccd 	.word	0x3d4ccccd
- 80024b4:	2000041c 	.word	0x2000041c
- 80024b8:	20000360 	.word	0x20000360
- 80024bc:	20000394 	.word	0x20000394
- 80024c0:	20000560 	.word	0x20000560
+ 80024b4:	2000046c 	.word	0x2000046c
+ 80024b8:	200003b0 	.word	0x200003b0
+ 80024bc:	200003e4 	.word	0x200003e4
+ 80024c0:	200005b0 	.word	0x200005b0
  80024c4:	3851b717 	.word	0x3851b717
 
 080024c8 <SystemClock_Config>:
@@ -4283,8 +4283,8 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
  8002594:	4770      	bx	lr
  8002596:	bf00      	nop
  8002598:	40000400 	.word	0x40000400
- 800259c:	20000394 	.word	0x20000394
- 80025a0:	20000398 	.word	0x20000398
+ 800259c:	200003e4 	.word	0x200003e4
+ 80025a0:	200003e8 	.word	0x200003e8
 
 080025a4 <Error_Handler>:
 /**
@@ -5099,7 +5099,7 @@ void TIM3_IRQHandler(void)
  8002b12:	bf00      	nop
  8002b14:	bd80      	pop	{r7, pc}
  8002b16:	bf00      	nop
- 8002b18:	200004d8 	.word	0x200004d8
+ 8002b18:	20000528 	.word	0x20000528
 
 08002b1c <USART2_IRQHandler>:
 
@@ -5123,7 +5123,7 @@ void USART2_IRQHandler(void)
  8002b26:	bf00      	nop
  8002b28:	bd80      	pop	{r7, pc}
  8002b2a:	bf00      	nop
- 8002b2c:	20000564 	.word	0x20000564
+ 8002b2c:	200005b4 	.word	0x200005b4
 
 08002b30 <_getpid>:
 void initialise_monitor_handles()
@@ -5429,8 +5429,8 @@ void *_sbrk(ptrdiff_t incr)
  8002caa:	bd80      	pop	{r7, pc}
  8002cac:	20020000 	.word	0x20020000
  8002cb0:	00000400 	.word	0x00000400
- 8002cb4:	2000043c 	.word	0x2000043c
- 8002cb8:	20000748 	.word	0x20000748
+ 8002cb4:	2000048c 	.word	0x2000048c
+ 8002cb8:	20000798 	.word	0x20000798
 
 08002cbc <SystemInit>:
   * @param  None
@@ -5736,7 +5736,7 @@ void MX_TIM1_Init(void)
  8002e86:	3770      	adds	r7, #112	@ 0x70
  8002e88:	46bd      	mov	sp, r7
  8002e8a:	bd80      	pop	{r7, pc}
- 8002e8c:	20000440 	.word	0x20000440
+ 8002e8c:	20000490 	.word	0x20000490
  8002e90:	40012c00 	.word	0x40012c00
 
 08002e94 <MX_TIM2_Init>:
@@ -5857,7 +5857,7 @@ void MX_TIM2_Init(void)
  8002f32:	3730      	adds	r7, #48	@ 0x30
  8002f34:	46bd      	mov	sp, r7
  8002f36:	bd80      	pop	{r7, pc}
- 8002f38:	2000048c 	.word	0x2000048c
+ 8002f38:	200004dc 	.word	0x200004dc
 
 08002f3c <MX_TIM3_Init>:
 /* TIM3 init function */
@@ -5965,7 +5965,7 @@ void MX_TIM3_Init(void)
  8002fca:	46bd      	mov	sp, r7
  8002fcc:	bd80      	pop	{r7, pc}
  8002fce:	bf00      	nop
- 8002fd0:	200004d8 	.word	0x200004d8
+ 8002fd0:	20000528 	.word	0x20000528
  8002fd4:	40000400 	.word	0x40000400
 
 08002fd8 <HAL_TIM_Base_MspInit>:
@@ -6347,10 +6347,10 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
  800321a:	3708      	adds	r7, #8
  800321c:	46bd      	mov	sp, r7
  800321e:	bd80      	pop	{r7, pc}
- 8003220:	20000524 	.word	0x20000524
- 8003224:	2000055a 	.word	0x2000055a
- 8003228:	20000528 	.word	0x20000528
- 800322c:	2000055c 	.word	0x2000055c
+ 8003220:	20000574 	.word	0x20000574
+ 8003224:	200005aa 	.word	0x200005aa
+ 8003228:	20000578 	.word	0x20000578
+ 800322c:	200005ac 	.word	0x200005ac
 
 08003230 <uart_print_float>:
     int len = sprintf(buf, "%ld\r\n", (long)val);
@@ -6398,7 +6398,7 @@ void uart_print_float(float val)
  800328e:	bf00      	nop
  8003290:	447a0000 	.word	0x447a0000
  8003294:	0800ff48 	.word	0x0800ff48
- 8003298:	20000564 	.word	0x20000564
+ 8003298:	200005b4 	.word	0x200005b4
 
 0800329c <uart_process_command>:
 
@@ -6469,9 +6469,9 @@ void uart_process_command(void)
  80032fa:	3740      	adds	r7, #64	@ 0x40
  80032fc:	46bd      	mov	sp, r7
  80032fe:	bd80      	pop	{r7, pc}
- 8003300:	2000055c 	.word	0x2000055c
- 8003304:	20000528 	.word	0x20000528
- 8003308:	20000560 	.word	0x20000560
+ 8003300:	200005ac 	.word	0x200005ac
+ 8003304:	20000578 	.word	0x20000578
+ 8003308:	200005b0 	.word	0x200005b0
 
 0800330c <MX_USART2_UART_Init>:
 UART_HandleTypeDef huart2;
@@ -6580,7 +6580,7 @@ void MX_USART2_UART_Init(void)
 }
  8003398:	bf00      	nop
  800339a:	bd80      	pop	{r7, pc}
- 800339c:	20000564 	.word	0x20000564
+ 800339c:	200005b4 	.word	0x200005b4
  80033a0:	40004400 	.word	0x40004400
 
 080033a4 <HAL_UART_MspInit>:
@@ -6801,7 +6801,7 @@ LoopForever:
   ldr r2, =_sbss
  80034ac:	200001d4 	.word	0x200001d4
   ldr r4, =_ebss
- 80034b0:	20000748 	.word	0x20000748
+ 80034b0:	20000798 	.word	0x20000798
 
 080034b4 <ADC3_IRQHandler>:
  * @retval : None
@@ -6975,7 +6975,7 @@ __weak void HAL_IncTick(void)
  8003570:	46bd      	mov	sp, r7
  8003572:	f85d 7b04 	ldr.w	r7, [sp], #4
  8003576:	4770      	bx	lr
- 8003578:	200005f8 	.word	0x200005f8
+ 8003578:	20000648 	.word	0x20000648
  800357c:	20000008 	.word	0x20000008
 
 08003580 <HAL_GetTick>:
@@ -6996,7 +6996,7 @@ __weak uint32_t HAL_GetTick(void)
  800358c:	f85d 7b04 	ldr.w	r7, [sp], #4
  8003590:	4770      	bx	lr
  8003592:	bf00      	nop
- 8003594:	200005f8 	.word	0x200005f8
+ 8003594:	20000648 	.word	0x20000648
 
 08003598 <HAL_Delay>:
   *       implementations in user file.
@@ -29499,7 +29499,7 @@ static void UARTEx_SetNbDataToProcess(UART_HandleTypeDef *huart)
  800c4f4:	0800c687 	.word	0x0800c687
  800c4f8:	0800c6bf 	.word	0x0800c6bf
  800c4fc:	0800c6e5 	.word	0x0800c6e5
- 800c500:	200005fc 	.word	0x200005fc
+ 800c500:	2000064c 	.word	0x2000064c
 
 0800c504 <stdio_exit_handler>:
  800c504:	4a02      	ldr	r2, [pc, #8]	@ (800c510 <stdio_exit_handler+0xc>)
@@ -29534,9 +29534,9 @@ static void UARTEx_SetNbDataToProcess(UART_HandleTypeDef *huart)
  800c548:	f002 bae8 	b.w	800eb1c <_fflush_r>
  800c54c:	bd10      	pop	{r4, pc}
  800c54e:	bf00      	nop
- 800c550:	200005fc 	.word	0x200005fc
- 800c554:	20000664 	.word	0x20000664
- 800c558:	200006cc 	.word	0x200006cc
+ 800c550:	2000064c 	.word	0x2000064c
+ 800c554:	200006b4 	.word	0x200006b4
+ 800c558:	2000071c 	.word	0x2000071c
 
 0800c55c <global_stdio_init.part.0>:
  800c55c:	4b0c      	ldr	r3, [pc, #48]	@ (800c590 <global_stdio_init.part.0+0x34>)
@@ -29559,21 +29559,21 @@ static void UARTEx_SetNbDataToProcess(UART_HandleTypeDef *huart)
  800c588:	2112      	movs	r1, #18
  800c58a:	f7ff bf85 	b.w	800c498 <std>
  800c58e:	bf00      	nop
- 800c590:	20000734 	.word	0x20000734
+ 800c590:	20000784 	.word	0x20000784
  800c594:	0800c505 	.word	0x0800c505
- 800c598:	200005fc 	.word	0x200005fc
+ 800c598:	2000064c 	.word	0x2000064c
 
 0800c59c <__sfp_lock_acquire>:
  800c59c:	4801      	ldr	r0, [pc, #4]	@ (800c5a4 <__sfp_lock_acquire+0x8>)
  800c59e:	f000 b948 	b.w	800c832 <__retarget_lock_acquire_recursive>
  800c5a2:	bf00      	nop
- 800c5a4:	2000073d 	.word	0x2000073d
+ 800c5a4:	2000078d 	.word	0x2000078d
 
 0800c5a8 <__sfp_lock_release>:
  800c5a8:	4801      	ldr	r0, [pc, #4]	@ (800c5b0 <__sfp_lock_release+0x8>)
  800c5aa:	f000 b943 	b.w	800c834 <__retarget_lock_release_recursive>
  800c5ae:	bf00      	nop
- 800c5b0:	2000073d 	.word	0x2000073d
+ 800c5b0:	2000078d 	.word	0x2000078d
 
 0800c5b4 <__sinit>:
  800c5b4:	b510      	push	{r4, lr}
@@ -29593,7 +29593,7 @@ static void UARTEx_SetNbDataToProcess(UART_HandleTypeDef *huart)
  800c5d8:	e7f2      	b.n	800c5c0 <__sinit+0xc>
  800c5da:	bf00      	nop
  800c5dc:	0800c51d 	.word	0x0800c51d
- 800c5e0:	20000734 	.word	0x20000734
+ 800c5e0:	20000784 	.word	0x20000784
 
 0800c5e4 <_fwalk_sglue>:
  800c5e4:	e92d 43f8 	stmdb	sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
@@ -29776,7 +29776,7 @@ static void UARTEx_SetNbDataToProcess(UART_HandleTypeDef *huart)
  800c766:	b103      	cbz	r3, 800c76a <_close_r+0x1a>
  800c768:	6023      	str	r3, [r4, #0]
  800c76a:	bd38      	pop	{r3, r4, r5, pc}
- 800c76c:	20000738 	.word	0x20000738
+ 800c76c:	20000788 	.word	0x20000788
 
 0800c770 <_lseek_r>:
  800c770:	b538      	push	{r3, r4, r5, lr}
@@ -29794,7 +29794,7 @@ static void UARTEx_SetNbDataToProcess(UART_HandleTypeDef *huart)
  800c78a:	b103      	cbz	r3, 800c78e <_lseek_r+0x1e>
  800c78c:	6023      	str	r3, [r4, #0]
  800c78e:	bd38      	pop	{r3, r4, r5, pc}
- 800c790:	20000738 	.word	0x20000738
+ 800c790:	20000788 	.word	0x20000788
 
 0800c794 <_read_r>:
  800c794:	b538      	push	{r3, r4, r5, lr}
@@ -29812,7 +29812,7 @@ static void UARTEx_SetNbDataToProcess(UART_HandleTypeDef *huart)
  800c7ae:	b103      	cbz	r3, 800c7b2 <_read_r+0x1e>
  800c7b0:	6023      	str	r3, [r4, #0]
  800c7b2:	bd38      	pop	{r3, r4, r5, pc}
- 800c7b4:	20000738 	.word	0x20000738
+ 800c7b4:	20000788 	.word	0x20000788
 
 0800c7b8 <_write_r>:
  800c7b8:	b538      	push	{r3, r4, r5, lr}
@@ -29830,7 +29830,7 @@ static void UARTEx_SetNbDataToProcess(UART_HandleTypeDef *huart)
  800c7d2:	b103      	cbz	r3, 800c7d6 <_write_r+0x1e>
  800c7d4:	6023      	str	r3, [r4, #0]
  800c7d6:	bd38      	pop	{r3, r4, r5, pc}
- 800c7d8:	20000738 	.word	0x20000738
+ 800c7d8:	20000788 	.word	0x20000788
 
 0800c7dc <__errno>:
  800c7dc:	4b01      	ldr	r3, [pc, #4]	@ (800c7e4 <__errno+0x8>)
@@ -31255,7 +31255,7 @@ static void UARTEx_SetNbDataToProcess(UART_HandleTypeDef *huart)
  800d5ca:	e7ca      	b.n	800d562 <_free_r+0x22>
  800d5cc:	bd38      	pop	{r3, r4, r5, pc}
  800d5ce:	bf00      	nop
- 800d5d0:	20000744 	.word	0x20000744
+ 800d5d0:	20000794 	.word	0x20000794
 
 0800d5d4 <rshift>:
  800d5d4:	6903      	ldr	r3, [r0, #16]
@@ -31968,7 +31968,7 @@ static void UARTEx_SetNbDataToProcess(UART_HandleTypeDef *huart)
  800dc96:	d1f2      	bne.n	800dc7e <sbrk_aligned+0x22>
  800dc98:	e7ef      	b.n	800dc7a <sbrk_aligned+0x1e>
  800dc9a:	bf00      	nop
- 800dc9c:	20000740 	.word	0x20000740
+ 800dc9c:	20000790 	.word	0x20000790
 
 0800dca0 <_malloc_r>:
  800dca0:	e92d 43f8 	stmdb	sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
@@ -32078,7 +32078,7 @@ static void UARTEx_SetNbDataToProcess(UART_HandleTypeDef *huart)
  800dd96:	6005      	str	r5, [r0, #0]
  800dd98:	e7d6      	b.n	800dd48 <_malloc_r+0xa8>
  800dd9a:	bf00      	nop
- 800dd9c:	20000744 	.word	0x20000744
+ 800dd9c:	20000794 	.word	0x20000794
 
 0800dda0 <__ascii_mbtowc>:
  800dda0:	b082      	sub	sp, #8
@@ -32103,13 +32103,13 @@ static void UARTEx_SetNbDataToProcess(UART_HandleTypeDef *huart)
  800ddc4:	4801      	ldr	r0, [pc, #4]	@ (800ddcc <__malloc_lock+0x8>)
  800ddc6:	f7fe bd34 	b.w	800c832 <__retarget_lock_acquire_recursive>
  800ddca:	bf00      	nop
- 800ddcc:	2000073c 	.word	0x2000073c
+ 800ddcc:	2000078c 	.word	0x2000078c
 
 0800ddd0 <__malloc_unlock>:
  800ddd0:	4801      	ldr	r0, [pc, #4]	@ (800ddd8 <__malloc_unlock+0x8>)
  800ddd2:	f7fe bd2f 	b.w	800c834 <__retarget_lock_release_recursive>
  800ddd6:	bf00      	nop
- 800ddd8:	2000073c 	.word	0x2000073c
+ 800ddd8:	2000078c 	.word	0x2000078c
 
 0800dddc <_Balloc>:
  800dddc:	b570      	push	{r4, r5, r6, lr}
@@ -33552,7 +33552,7 @@ static void UARTEx_SetNbDataToProcess(UART_HandleTypeDef *huart)
  800ebb6:	b103      	cbz	r3, 800ebba <_sbrk_r+0x1a>
  800ebb8:	6023      	str	r3, [r4, #0]
  800ebba:	bd38      	pop	{r3, r4, r5, pc}
- 800ebbc:	20000738 	.word	0x20000738
+ 800ebbc:	20000788 	.word	0x20000788
 
 0800ebc0 <__assert_func>:
  800ebc0:	b51f      	push	{r0, r1, r2, r3, r4, lr}
@@ -34127,7 +34127,7 @@ static void UARTEx_SetNbDataToProcess(UART_HandleTypeDef *huart)
  800f0da:	6023      	str	r3, [r4, #0]
  800f0dc:	bd38      	pop	{r3, r4, r5, pc}
  800f0de:	bf00      	nop
- 800f0e0:	20000738 	.word	0x20000738
+ 800f0e0:	20000788 	.word	0x20000788
 
 0800f0e4 <_getpid_r>:
  800f0e4:	f7f3 bd24 	b.w	8002b30 <_getpid>
@@ -34228,7 +34228,7 @@ static void UARTEx_SetNbDataToProcess(UART_HandleTypeDef *huart)
  800f1be:	6023      	str	r3, [r4, #0]
  800f1c0:	bd38      	pop	{r3, r4, r5, pc}
  800f1c2:	bf00      	nop
- 800f1c4:	20000738 	.word	0x20000738
+ 800f1c4:	20000788 	.word	0x20000788
 
 0800f1c8 <_isatty_r>:
  800f1c8:	b538      	push	{r3, r4, r5, lr}
@@ -34244,7 +34244,7 @@ static void UARTEx_SetNbDataToProcess(UART_HandleTypeDef *huart)
  800f1de:	b103      	cbz	r3, 800f1e2 <_isatty_r+0x1a>
  800f1e0:	6023      	str	r3, [r4, #0]
  800f1e2:	bd38      	pop	{r3, r4, r5, pc}
- 800f1e4:	20000738 	.word	0x20000738
+ 800f1e4:	20000788 	.word	0x20000788
 
 0800f1e8 <sqrtf>:
  800f1e8:	b508      	push	{r3, lr}

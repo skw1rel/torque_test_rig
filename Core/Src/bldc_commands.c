@@ -20,6 +20,7 @@
 #define TWO_PI          (2.0f * M_PI)
 
 BLDCMotor maxon;
+BLDCMotor nema17;
 
 /* Functions */
 // initialise motor
