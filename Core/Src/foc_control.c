@@ -8,14 +8,12 @@
 #include <stdint.h>
 #include"foc_control.h"
 
-uint32_t last_foc_time;
+#define foc_align_ramp_max 100 // increments of 1 to reach this number, with 1 moving at interval of foc_align_ramp_rate ms
+#define foc_align_ramp_rate 10 //ms
+#define foc_align_settle_time 500 //ms
 
 FOC foc_maxon;
 FOC foc_nema17;
-
-#define POS_KP         100.0f     // (rad/s) per rad of error; start low 25 worked
-#define POS_MAX_SPEED  6.0f     // rad/s limit; keep well below the voltage-limited speed
-#define POS_DEADBAND   0.003f
 
 // init command for both stepper and bldc
 
@@ -34,15 +32,15 @@ void foc_bldc_align(BLDCMotor *motor, EncoderABZ *enc, ParkClarke *pc, float Vbu
     pc->cos_theta = 1.0f;
 
     // ramp the voltage so the rotor doesn't snap violently
-    for (int i = 1; i <= 100; i++) {
-        pc->Vd = V_align * (i / 100.0f);
+    for (int i = 1; i <= foc_align_ramp_max; i++) {
+        pc->Vd = V_align * (i / (float)foc_align_ramp_max);
         inv_park_transform(pc);
         inv_clarke_transform(pc);
         spwm_update(motor, pc, Vbus);
-        HAL_Delay(10);               // ~1 s ramp
+        HAL_Delay(foc_align_ramp_rate);               // ~1 s ramp
     }
 
-    HAL_Delay(500);                  // let it settle and stop oscillating
+    HAL_Delay(foc_align_settle_time);                  // let it settle and stop oscillating
 
     encoder_update(enc);
     // record offset, see below
@@ -58,15 +56,15 @@ void foc_stepper_align(BLDCMotor *motor, EncoderABZ *enc, ParkClarke *pc, float 
     pc->sin_theta = 0.0f;
     pc->cos_theta = 1.0f;
 
-    // ramp the voltage so the rotor doesn't snap
-    for (int i = 1; i <= 100; i++) {
-        pc->Vd = V_align * (i / 100.0f);
+    // ramp voltage preventing unsafe snap in to place
+    for (int i = 1; i <= foc_align_ramp_max; i++) {
+        pc->Vd = V_align * (i / (float)foc_align_ramp_max);
         inv_park_transform(pc);        // v_alpha = Vd, v_beta = 0
     	pc->v_a = pc->v_alpha;    // coil A: V_A - V_C
     	pc->v_b = pc->v_beta;     // coil B: V_B - V_C
     	pc->v_c = 0.0f;			  // common leg: duty = 0.5
         spwm_update(motor, pc, Vbus);
-        HAL_Delay(10);                 // ~1 s ramp
+        HAL_Delay(foc_align_ramp_rate);
     }
 
     HAL_Delay(500);                    // let it settle
@@ -303,11 +301,11 @@ void stepper_position_foc(float target_pos, PID *pid_speed, FOC *foc, BLDCMotor 
 			pos_div = 0;
 
 			float pos_err = target_pos - enc->rad;
-			if (fabsf(pos_err) < POS_DEADBAND) pos_err = 0.0f;
+			if (fabsf(pos_err) < position_deadband) pos_err = 0.0f;
 
-			target_speed = POS_KP * pos_err;
-			if (target_speed >  POS_MAX_SPEED) target_speed =  POS_MAX_SPEED;
-			if (target_speed < -POS_MAX_SPEED) target_speed = -POS_MAX_SPEED;
+			target_speed = kp_position * pos_err;
+			if (target_speed >  position_loop_max_speed) target_speed =  position_loop_max_speed;
+			if (target_speed < -position_loop_max_speed) target_speed = -position_loop_max_speed;
 		}
 
 		// middle loop: speed PI, every 10 FOC ticks as before

@@ -445,7 +445,7 @@ Discarded input sections
  .debug_macro   0x00000000       0xa6 ./Core/Src/current_sense.o
  .debug_macro   0x00000000      0x358 ./Core/Src/current_sense.o
  .debug_macro   0x00000000       0x4c ./Core/Src/current_sense.o
- .debug_macro   0x00000000      0x13c ./Core/Src/current_sense.o
+ .debug_macro   0x00000000      0x15a ./Core/Src/current_sense.o
  .group         0x00000000        0xc ./Core/Src/encoder_abz.o
  .group         0x00000000        0xc ./Core/Src/encoder_abz.o
  .group         0x00000000        0xc ./Core/Src/encoder_abz.o
@@ -559,7 +559,7 @@ Discarded input sections
  .debug_macro   0x00000000      0x693 ./Core/Src/encoder_abz.o
  .debug_macro   0x00000000       0xa6 ./Core/Src/encoder_abz.o
  .debug_macro   0x00000000      0x358 ./Core/Src/encoder_abz.o
- .debug_macro   0x00000000      0x13c ./Core/Src/encoder_abz.o
+ .debug_macro   0x00000000      0x15a ./Core/Src/encoder_abz.o
  .debug_macro   0x00000000       0x61 ./Core/Src/encoder_abz.o
  .debug_macro   0x00000000       0x2a ./Core/Src/encoder_abz.o
  .debug_macro   0x00000000       0x43 ./Core/Src/encoder_abz.o
@@ -658,7 +658,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x1c ./Core/Src/filters.o
  .debug_macro   0x00000000      0x17e ./Core/Src/filters.o
  .debug_macro   0x00000000      0x19b ./Core/Src/filters.o
- .debug_macro   0x00000000      0x13c ./Core/Src/filters.o
+ .debug_macro   0x00000000      0x15a ./Core/Src/filters.o
  .debug_macro   0x00000000      0x161 ./Core/Src/filters.o
  .debug_macro   0x00000000       0x2e ./Core/Src/filters.o
  .debug_macro   0x00000000       0x28 ./Core/Src/filters.o
@@ -756,8 +756,6 @@ Discarded input sections
  .text          0x00000000        0x0 ./Core/Src/foc_control.o
  .data          0x00000000        0x0 ./Core/Src/foc_control.o
  .bss           0x00000000        0x0 ./Core/Src/foc_control.o
- .bss.last_foc_time
-                0x00000000        0x4 ./Core/Src/foc_control.o
  .bss.foc_maxon
                 0x00000000       0x10 ./Core/Src/foc_control.o
  .text.foc_bldc_align
@@ -779,7 +777,7 @@ Discarded input sections
  .debug_macro   0x00000000      0x103 ./Core/Src/foc_control.o
  .debug_macro   0x00000000       0x6a ./Core/Src/foc_control.o
  .debug_macro   0x00000000      0x1df ./Core/Src/foc_control.o
- .debug_macro   0x00000000      0x13c ./Core/Src/foc_control.o
+ .debug_macro   0x00000000      0x15a ./Core/Src/foc_control.o
  .debug_macro   0x00000000      0x161 ./Core/Src/foc_control.o
  .debug_macro   0x00000000       0x2e ./Core/Src/foc_control.o
  .debug_macro   0x00000000       0x28 ./Core/Src/foc_control.o
@@ -1043,7 +1041,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x1c ./Core/Src/main.o
  .debug_macro   0x00000000      0x17e ./Core/Src/main.o
  .debug_macro   0x00000000      0x19b ./Core/Src/main.o
- .debug_macro   0x00000000      0x13c ./Core/Src/main.o
+ .debug_macro   0x00000000      0x15a ./Core/Src/main.o
  .debug_macro   0x00000000       0x3c ./Core/Src/main.o
  .debug_macro   0x00000000       0x20 ./Core/Src/main.o
  .debug_macro   0x00000000       0x1c ./Core/Src/main.o
@@ -1123,7 +1121,7 @@ Discarded input sections
  .debug_macro   0x00000000      0x103 ./Core/Src/park_clarke.o
  .debug_macro   0x00000000       0x6a ./Core/Src/park_clarke.o
  .debug_macro   0x00000000      0x1df ./Core/Src/park_clarke.o
- .debug_macro   0x00000000      0x13c ./Core/Src/park_clarke.o
+ .debug_macro   0x00000000      0x15a ./Core/Src/park_clarke.o
  .debug_macro   0x00000000      0x161 ./Core/Src/park_clarke.o
  .debug_macro   0x00000000       0x2e ./Core/Src/park_clarke.o
  .debug_macro   0x00000000       0x28 ./Core/Src/park_clarke.o
@@ -1217,7 +1215,7 @@ Discarded input sections
  .debug_macro   0x00000000       0x1c ./Core/Src/pid_control.o
  .debug_macro   0x00000000      0x17e ./Core/Src/pid_control.o
  .debug_macro   0x00000000      0x19b ./Core/Src/pid_control.o
- .debug_macro   0x00000000      0x13c ./Core/Src/pid_control.o
+ .debug_macro   0x00000000      0x15a ./Core/Src/pid_control.o
  .group         0x00000000        0xc ./Core/Src/stm32g4xx_hal_msp.o
  .group         0x00000000        0xc ./Core/Src/stm32g4xx_hal_msp.o
  .group         0x00000000        0xc ./Core/Src/stm32g4xx_hal_msp.o
@@ -1822,7 +1820,7 @@ Discarded input sections
  .debug_macro   0x00000000       0xa6 ./Core/Src/uart.o
  .debug_macro   0x00000000      0x358 ./Core/Src/uart.o
  .debug_macro   0x00000000       0x4c ./Core/Src/uart.o
- .debug_macro   0x00000000      0x13c ./Core/Src/uart.o
+ .debug_macro   0x00000000      0x15a ./Core/Src/uart.o
  .debug_macro   0x00000000       0x61 ./Core/Src/uart.o
  .debug_macro   0x00000000       0x2a ./Core/Src/uart.o
  .debug_macro   0x00000000       0x43 ./Core/Src/uart.o
@@ -6642,73 +6640,73 @@ LOAD C:/Program Files/ST/STM32CubeIDE_2.1.1/STM32CubeIDE/plugins/com.st.stm32cub
 LOAD C:/Program Files/ST/STM32CubeIDE_2.1.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/../../../../arm-none-eabi/lib/thumb/v7e-m+fp/hard\libm.a
 LOAD C:/Program Files/ST/STM32CubeIDE_2.1.1/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.14.3.rel1.win32_1.0.100.202602081740/tools/bin/../lib/gcc/arm-none-eabi/14.3.1/thumb/v7e-m+fp/hard\libgcc.a
 
-.debug_info     0x00000000    0x1ff28
+.debug_info     0x00000000    0x1ff0c
  .debug_info    0x00000000     0x1348 ./Core/Src/adc.o
  .debug_info    0x00001348      0xede ./Core/Src/bldc_commands.o
  .debug_info    0x00002226      0xff1 ./Core/Src/current_sense.o
  .debug_info    0x00003217      0xb6e ./Core/Src/encoder_abz.o
  .debug_info    0x00003d85      0x2b4 ./Core/Src/filters.o
- .debug_info    0x00004039     0x1432 ./Core/Src/foc_control.o
- .debug_info    0x0000546b      0x484 ./Core/Src/gpio.o
- .debug_info    0x000058ef     0x1bd4 ./Core/Src/main.o
- .debug_info    0x000074c3      0xb9b ./Core/Src/park_clarke.o
- .debug_info    0x0000805e      0x2fc ./Core/Src/pid_control.o
- .debug_info    0x0000835a      0x2da ./Core/Src/stm32g4xx_hal_msp.o
- .debug_info    0x00008634     0x10d8 ./Core/Src/stm32g4xx_it.o
- .debug_info    0x0000970c      0x6a3 ./Core/Src/syscalls.o
- .debug_info    0x00009daf      0x168 ./Core/Src/sysmem.o
- .debug_info    0x00009f17      0x58e ./Core/Src/system_stm32g4xx.o
- .debug_info    0x0000a4a5     0x144d ./Core/Src/tim.o
- .debug_info    0x0000b8f2      0xa70 ./Core/Src/uart.o
- .debug_info    0x0000c362     0x10a3 ./Core/Src/usart.o
- .debug_info    0x0000d405       0x30 ./Core/Startup/startup_stm32g474retx.o
- .debug_info    0x0000d435      0xb95 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal.o
- .debug_info    0x0000dfca     0x2063 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_adc.o
- .debug_info    0x0001002d     0x1d80 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_adc_ex.o
- .debug_info    0x00011dad      0xdf9 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_cortex.o
- .debug_info    0x00012ba6      0x85f ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_dma.o
- .debug_info    0x00013405      0x772 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_gpio.o
- .debug_info    0x00013b77      0x944 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_pwr_ex.o
- .debug_info    0x000144bb      0xbf9 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc.o
- .debug_info    0x000150b4      0xc5d ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.o
- .debug_info    0x00015d11     0x2c52 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim.o
- .debug_info    0x00018963     0x1d95 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim_ex.o
- .debug_info    0x0001a6f8     0x4854 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart.o
- .debug_info    0x0001ef4c      0xfdc ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart_ex.o
+ .debug_info    0x00004039     0x1416 ./Core/Src/foc_control.o
+ .debug_info    0x0000544f      0x484 ./Core/Src/gpio.o
+ .debug_info    0x000058d3     0x1bd4 ./Core/Src/main.o
+ .debug_info    0x000074a7      0xb9b ./Core/Src/park_clarke.o
+ .debug_info    0x00008042      0x2fc ./Core/Src/pid_control.o
+ .debug_info    0x0000833e      0x2da ./Core/Src/stm32g4xx_hal_msp.o
+ .debug_info    0x00008618     0x10d8 ./Core/Src/stm32g4xx_it.o
+ .debug_info    0x000096f0      0x6a3 ./Core/Src/syscalls.o
+ .debug_info    0x00009d93      0x168 ./Core/Src/sysmem.o
+ .debug_info    0x00009efb      0x58e ./Core/Src/system_stm32g4xx.o
+ .debug_info    0x0000a489     0x144d ./Core/Src/tim.o
+ .debug_info    0x0000b8d6      0xa70 ./Core/Src/uart.o
+ .debug_info    0x0000c346     0x10a3 ./Core/Src/usart.o
+ .debug_info    0x0000d3e9       0x30 ./Core/Startup/startup_stm32g474retx.o
+ .debug_info    0x0000d419      0xb95 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal.o
+ .debug_info    0x0000dfae     0x2063 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_adc.o
+ .debug_info    0x00010011     0x1d80 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_adc_ex.o
+ .debug_info    0x00011d91      0xdf9 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_cortex.o
+ .debug_info    0x00012b8a      0x85f ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_dma.o
+ .debug_info    0x000133e9      0x772 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_gpio.o
+ .debug_info    0x00013b5b      0x944 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_pwr_ex.o
+ .debug_info    0x0001449f      0xbf9 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc.o
+ .debug_info    0x00015098      0xc5d ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.o
+ .debug_info    0x00015cf5     0x2c52 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim.o
+ .debug_info    0x00018947     0x1d95 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim_ex.o
+ .debug_info    0x0001a6dc     0x4854 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart.o
+ .debug_info    0x0001ef30      0xfdc ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart_ex.o
 
-.debug_abbrev   0x00000000     0x4347
+.debug_abbrev   0x00000000     0x4349
  .debug_abbrev  0x00000000      0x1fb ./Core/Src/adc.o
  .debug_abbrev  0x000001fb      0x24e ./Core/Src/bldc_commands.o
  .debug_abbrev  0x00000449      0x240 ./Core/Src/current_sense.o
  .debug_abbrev  0x00000689      0x277 ./Core/Src/encoder_abz.o
  .debug_abbrev  0x00000900      0x14b ./Core/Src/filters.o
- .debug_abbrev  0x00000a4b      0x2e7 ./Core/Src/foc_control.o
- .debug_abbrev  0x00000d32      0x159 ./Core/Src/gpio.o
- .debug_abbrev  0x00000e8b      0x2d2 ./Core/Src/main.o
- .debug_abbrev  0x0000115d      0x218 ./Core/Src/park_clarke.o
- .debug_abbrev  0x00001375      0x133 ./Core/Src/pid_control.o
- .debug_abbrev  0x000014a8       0xd9 ./Core/Src/stm32g4xx_hal_msp.o
- .debug_abbrev  0x00001581      0x1dd ./Core/Src/stm32g4xx_it.o
- .debug_abbrev  0x0000175e      0x1b6 ./Core/Src/syscalls.o
- .debug_abbrev  0x00001914       0xbc ./Core/Src/sysmem.o
- .debug_abbrev  0x000019d0      0x11a ./Core/Src/system_stm32g4xx.o
- .debug_abbrev  0x00001aea      0x285 ./Core/Src/tim.o
- .debug_abbrev  0x00001d6f      0x207 ./Core/Src/uart.o
- .debug_abbrev  0x00001f76      0x213 ./Core/Src/usart.o
- .debug_abbrev  0x00002189       0x24 ./Core/Startup/startup_stm32g474retx.o
- .debug_abbrev  0x000021ad      0x271 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal.o
- .debug_abbrev  0x0000241e      0x2d3 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_adc.o
- .debug_abbrev  0x000026f1      0x2ee ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_adc_ex.o
- .debug_abbrev  0x000029df      0x31c ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_cortex.o
- .debug_abbrev  0x00002cfb      0x1e2 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_dma.o
- .debug_abbrev  0x00002edd      0x1d2 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_gpio.o
- .debug_abbrev  0x000030af      0x22c ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_pwr_ex.o
- .debug_abbrev  0x000032db      0x2c9 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc.o
- .debug_abbrev  0x000035a4      0x261 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.o
- .debug_abbrev  0x00003805      0x2a7 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim.o
- .debug_abbrev  0x00003aac      0x2c5 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim_ex.o
- .debug_abbrev  0x00003d71      0x304 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart.o
- .debug_abbrev  0x00004075      0x2d2 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart_ex.o
+ .debug_abbrev  0x00000a4b      0x2e9 ./Core/Src/foc_control.o
+ .debug_abbrev  0x00000d34      0x159 ./Core/Src/gpio.o
+ .debug_abbrev  0x00000e8d      0x2d2 ./Core/Src/main.o
+ .debug_abbrev  0x0000115f      0x218 ./Core/Src/park_clarke.o
+ .debug_abbrev  0x00001377      0x133 ./Core/Src/pid_control.o
+ .debug_abbrev  0x000014aa       0xd9 ./Core/Src/stm32g4xx_hal_msp.o
+ .debug_abbrev  0x00001583      0x1dd ./Core/Src/stm32g4xx_it.o
+ .debug_abbrev  0x00001760      0x1b6 ./Core/Src/syscalls.o
+ .debug_abbrev  0x00001916       0xbc ./Core/Src/sysmem.o
+ .debug_abbrev  0x000019d2      0x11a ./Core/Src/system_stm32g4xx.o
+ .debug_abbrev  0x00001aec      0x285 ./Core/Src/tim.o
+ .debug_abbrev  0x00001d71      0x207 ./Core/Src/uart.o
+ .debug_abbrev  0x00001f78      0x213 ./Core/Src/usart.o
+ .debug_abbrev  0x0000218b       0x24 ./Core/Startup/startup_stm32g474retx.o
+ .debug_abbrev  0x000021af      0x271 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal.o
+ .debug_abbrev  0x00002420      0x2d3 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_adc.o
+ .debug_abbrev  0x000026f3      0x2ee ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_adc_ex.o
+ .debug_abbrev  0x000029e1      0x31c ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_cortex.o
+ .debug_abbrev  0x00002cfd      0x1e2 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_dma.o
+ .debug_abbrev  0x00002edf      0x1d2 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_gpio.o
+ .debug_abbrev  0x000030b1      0x22c ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_pwr_ex.o
+ .debug_abbrev  0x000032dd      0x2c9 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc.o
+ .debug_abbrev  0x000035a6      0x261 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.o
+ .debug_abbrev  0x00003807      0x2a7 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim.o
+ .debug_abbrev  0x00003aae      0x2c5 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim_ex.o
+ .debug_abbrev  0x00003d73      0x304 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart.o
+ .debug_abbrev  0x00004077      0x2d2 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart_ex.o
 
 .debug_aranges  0x00000000     0x17c8
  .debug_aranges
@@ -6843,7 +6841,7 @@ LOAD C:/Program Files/ST/STM32CubeIDE_2.1.1/STM32CubeIDE/plugins/com.st.stm32cub
  .debug_rnglists
                 0x000011cf       0x7f ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart_ex.o
 
-.debug_macro    0x00000000    0x2b7e4
+.debug_macro    0x00000000    0x2b802
  .debug_macro   0x00000000      0x20a ./Core/Src/adc.o
  .debug_macro   0x0000020a      0xad8 ./Core/Src/adc.o
  .debug_macro   0x00000ce2      0x161 ./Core/Src/adc.o
@@ -6888,90 +6886,90 @@ LOAD C:/Program Files/ST/STM32CubeIDE_2.1.1/STM32CubeIDE/plugins/com.st.stm32cub
  .debug_macro   0x0002569a      0x358 ./Core/Src/adc.o
  .debug_macro   0x000259f2       0x4c ./Core/Src/adc.o
  .debug_macro   0x00025a3e      0x2f9 ./Core/Src/bldc_commands.o
- .debug_macro   0x00025d37      0x13c ./Core/Src/bldc_commands.o
- .debug_macro   0x00025e73       0x61 ./Core/Src/bldc_commands.o
- .debug_macro   0x00025ed4       0x2a ./Core/Src/bldc_commands.o
- .debug_macro   0x00025efe       0x43 ./Core/Src/bldc_commands.o
- .debug_macro   0x00025f41       0x34 ./Core/Src/bldc_commands.o
- .debug_macro   0x00025f75      0x364 ./Core/Src/bldc_commands.o
- .debug_macro   0x000262d9       0x16 ./Core/Src/bldc_commands.o
- .debug_macro   0x000262ef       0x4a ./Core/Src/bldc_commands.o
- .debug_macro   0x00026339       0x34 ./Core/Src/bldc_commands.o
- .debug_macro   0x0002636d       0x10 ./Core/Src/bldc_commands.o
- .debug_macro   0x0002637d       0x58 ./Core/Src/bldc_commands.o
- .debug_macro   0x000263d5       0x8e ./Core/Src/bldc_commands.o
- .debug_macro   0x00026463       0x1c ./Core/Src/bldc_commands.o
- .debug_macro   0x0002647f      0x17e ./Core/Src/bldc_commands.o
- .debug_macro   0x000265fd      0x19b ./Core/Src/bldc_commands.o
- .debug_macro   0x00026798       0x16 ./Core/Src/bldc_commands.o
- .debug_macro   0x000267ae      0x2e4 ./Core/Src/current_sense.o
- .debug_macro   0x00026a92       0x5b ./Core/Src/current_sense.o
- .debug_macro   0x00026aed       0x94 ./Core/Src/current_sense.o
- .debug_macro   0x00026b81       0x57 ./Core/Src/current_sense.o
- .debug_macro   0x00026bd8       0x56 ./Core/Src/current_sense.o
- .debug_macro   0x00026c2e      0x336 ./Core/Src/encoder_abz.o
- .debug_macro   0x00026f64       0x52 ./Core/Src/encoder_abz.o
- .debug_macro   0x00026fb6       0x10 ./Core/Src/encoder_abz.o
- .debug_macro   0x00026fc6       0x3c ./Core/Src/encoder_abz.o
- .debug_macro   0x00027002       0x20 ./Core/Src/encoder_abz.o
- .debug_macro   0x00027022       0x1c ./Core/Src/encoder_abz.o
- .debug_macro   0x0002703e       0x10 ./Core/Src/encoder_abz.o
- .debug_macro   0x0002704e       0x1c ./Core/Src/encoder_abz.o
- .debug_macro   0x0002706a       0x16 ./Core/Src/encoder_abz.o
- .debug_macro   0x00027080      0x146 ./Core/Src/encoder_abz.o
- .debug_macro   0x000271c6      0x2c5 ./Core/Src/filters.o
- .debug_macro   0x0002748b      0x305 ./Core/Src/foc_control.o
- .debug_macro   0x00027790       0x1c ./Core/Src/foc_control.o
- .debug_macro   0x000277ac      0x20a ./Core/Src/gpio.o
- .debug_macro   0x000279b6      0x3a3 ./Core/Src/main.o
- .debug_macro   0x00027d59       0x16 ./Core/Src/main.o
- .debug_macro   0x00027d6f      0x2da ./Core/Src/park_clarke.o
- .debug_macro   0x00028049      0x107 ./Core/Src/pid_control.o
- .debug_macro   0x00028150      0x200 ./Core/Src/stm32g4xx_hal_msp.o
- .debug_macro   0x00028350      0x20a ./Core/Src/stm32g4xx_it.o
- .debug_macro   0x0002855a      0x274 ./Core/Src/syscalls.o
- .debug_macro   0x000287ce       0x10 ./Core/Src/syscalls.o
- .debug_macro   0x000287de       0x10 ./Core/Src/syscalls.o
- .debug_macro   0x000287ee       0x10 ./Core/Src/syscalls.o
- .debug_macro   0x000287fe       0x10 ./Core/Src/syscalls.o
- .debug_macro   0x0002880e       0x1c ./Core/Src/syscalls.o
- .debug_macro   0x0002882a       0x52 ./Core/Src/syscalls.o
- .debug_macro   0x0002887c       0x22 ./Core/Src/syscalls.o
- .debug_macro   0x0002889e       0x10 ./Core/Src/syscalls.o
- .debug_macro   0x000288ae       0x52 ./Core/Src/syscalls.o
- .debug_macro   0x00028900       0xcf ./Core/Src/syscalls.o
- .debug_macro   0x000289cf       0x1c ./Core/Src/syscalls.o
- .debug_macro   0x000289eb       0x3d ./Core/Src/syscalls.o
- .debug_macro   0x00028a28       0x35 ./Core/Src/syscalls.o
- .debug_macro   0x00028a5d      0x12c ./Core/Src/syscalls.o
- .debug_macro   0x00028b89       0x16 ./Core/Src/syscalls.o
- .debug_macro   0x00028b9f       0x16 ./Core/Src/syscalls.o
- .debug_macro   0x00028bb5       0x29 ./Core/Src/syscalls.o
- .debug_macro   0x00028bde       0x10 ./Core/Src/syscalls.o
- .debug_macro   0x00028bee      0x242 ./Core/Src/syscalls.o
- .debug_macro   0x00028e30       0x10 ./Core/Src/syscalls.o
- .debug_macro   0x00028e40      0x18a ./Core/Src/syscalls.o
- .debug_macro   0x00028fca       0x16 ./Core/Src/syscalls.o
- .debug_macro   0x00028fe0       0xce ./Core/Src/syscalls.o
- .debug_macro   0x000290ae      0x116 ./Core/Src/sysmem.o
- .debug_macro   0x000291c4      0x23c ./Core/Src/sysmem.o
- .debug_macro   0x00029400      0x1f1 ./Core/Src/system_stm32g4xx.o
- .debug_macro   0x000295f1      0x20a ./Core/Src/tim.o
- .debug_macro   0x000297fb      0x349 ./Core/Src/uart.o
- .debug_macro   0x00029b44      0x20a ./Core/Src/usart.o
- .debug_macro   0x00029d4e      0x23f ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal.o
- .debug_macro   0x00029f8d      0x20e ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_adc.o
- .debug_macro   0x0002a19b      0x1fd ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_adc_ex.o
- .debug_macro   0x0002a398      0x1f1 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_cortex.o
- .debug_macro   0x0002a589      0x1f1 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_dma.o
- .debug_macro   0x0002a77a      0x1f8 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_gpio.o
- .debug_macro   0x0002a972      0x21b ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_pwr_ex.o
- .debug_macro   0x0002ab8d      0x233 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc.o
- .debug_macro   0x0002adc0      0x21b ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.o
- .debug_macro   0x0002afdb      0x1f9 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim.o
- .debug_macro   0x0002b1d4      0x1f7 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim_ex.o
- .debug_macro   0x0002b3cb      0x21c ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart.o
- .debug_macro   0x0002b5e7      0x1fd ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart_ex.o
+ .debug_macro   0x00025d37      0x15a ./Core/Src/bldc_commands.o
+ .debug_macro   0x00025e91       0x61 ./Core/Src/bldc_commands.o
+ .debug_macro   0x00025ef2       0x2a ./Core/Src/bldc_commands.o
+ .debug_macro   0x00025f1c       0x43 ./Core/Src/bldc_commands.o
+ .debug_macro   0x00025f5f       0x34 ./Core/Src/bldc_commands.o
+ .debug_macro   0x00025f93      0x364 ./Core/Src/bldc_commands.o
+ .debug_macro   0x000262f7       0x16 ./Core/Src/bldc_commands.o
+ .debug_macro   0x0002630d       0x4a ./Core/Src/bldc_commands.o
+ .debug_macro   0x00026357       0x34 ./Core/Src/bldc_commands.o
+ .debug_macro   0x0002638b       0x10 ./Core/Src/bldc_commands.o
+ .debug_macro   0x0002639b       0x58 ./Core/Src/bldc_commands.o
+ .debug_macro   0x000263f3       0x8e ./Core/Src/bldc_commands.o
+ .debug_macro   0x00026481       0x1c ./Core/Src/bldc_commands.o
+ .debug_macro   0x0002649d      0x17e ./Core/Src/bldc_commands.o
+ .debug_macro   0x0002661b      0x19b ./Core/Src/bldc_commands.o
+ .debug_macro   0x000267b6       0x16 ./Core/Src/bldc_commands.o
+ .debug_macro   0x000267cc      0x2e4 ./Core/Src/current_sense.o
+ .debug_macro   0x00026ab0       0x5b ./Core/Src/current_sense.o
+ .debug_macro   0x00026b0b       0x94 ./Core/Src/current_sense.o
+ .debug_macro   0x00026b9f       0x57 ./Core/Src/current_sense.o
+ .debug_macro   0x00026bf6       0x56 ./Core/Src/current_sense.o
+ .debug_macro   0x00026c4c      0x336 ./Core/Src/encoder_abz.o
+ .debug_macro   0x00026f82       0x52 ./Core/Src/encoder_abz.o
+ .debug_macro   0x00026fd4       0x10 ./Core/Src/encoder_abz.o
+ .debug_macro   0x00026fe4       0x3c ./Core/Src/encoder_abz.o
+ .debug_macro   0x00027020       0x20 ./Core/Src/encoder_abz.o
+ .debug_macro   0x00027040       0x1c ./Core/Src/encoder_abz.o
+ .debug_macro   0x0002705c       0x10 ./Core/Src/encoder_abz.o
+ .debug_macro   0x0002706c       0x1c ./Core/Src/encoder_abz.o
+ .debug_macro   0x00027088       0x16 ./Core/Src/encoder_abz.o
+ .debug_macro   0x0002709e      0x146 ./Core/Src/encoder_abz.o
+ .debug_macro   0x000271e4      0x2c5 ./Core/Src/filters.o
+ .debug_macro   0x000274a9      0x305 ./Core/Src/foc_control.o
+ .debug_macro   0x000277ae       0x1c ./Core/Src/foc_control.o
+ .debug_macro   0x000277ca      0x20a ./Core/Src/gpio.o
+ .debug_macro   0x000279d4      0x3a3 ./Core/Src/main.o
+ .debug_macro   0x00027d77       0x16 ./Core/Src/main.o
+ .debug_macro   0x00027d8d      0x2da ./Core/Src/park_clarke.o
+ .debug_macro   0x00028067      0x107 ./Core/Src/pid_control.o
+ .debug_macro   0x0002816e      0x200 ./Core/Src/stm32g4xx_hal_msp.o
+ .debug_macro   0x0002836e      0x20a ./Core/Src/stm32g4xx_it.o
+ .debug_macro   0x00028578      0x274 ./Core/Src/syscalls.o
+ .debug_macro   0x000287ec       0x10 ./Core/Src/syscalls.o
+ .debug_macro   0x000287fc       0x10 ./Core/Src/syscalls.o
+ .debug_macro   0x0002880c       0x10 ./Core/Src/syscalls.o
+ .debug_macro   0x0002881c       0x10 ./Core/Src/syscalls.o
+ .debug_macro   0x0002882c       0x1c ./Core/Src/syscalls.o
+ .debug_macro   0x00028848       0x52 ./Core/Src/syscalls.o
+ .debug_macro   0x0002889a       0x22 ./Core/Src/syscalls.o
+ .debug_macro   0x000288bc       0x10 ./Core/Src/syscalls.o
+ .debug_macro   0x000288cc       0x52 ./Core/Src/syscalls.o
+ .debug_macro   0x0002891e       0xcf ./Core/Src/syscalls.o
+ .debug_macro   0x000289ed       0x1c ./Core/Src/syscalls.o
+ .debug_macro   0x00028a09       0x3d ./Core/Src/syscalls.o
+ .debug_macro   0x00028a46       0x35 ./Core/Src/syscalls.o
+ .debug_macro   0x00028a7b      0x12c ./Core/Src/syscalls.o
+ .debug_macro   0x00028ba7       0x16 ./Core/Src/syscalls.o
+ .debug_macro   0x00028bbd       0x16 ./Core/Src/syscalls.o
+ .debug_macro   0x00028bd3       0x29 ./Core/Src/syscalls.o
+ .debug_macro   0x00028bfc       0x10 ./Core/Src/syscalls.o
+ .debug_macro   0x00028c0c      0x242 ./Core/Src/syscalls.o
+ .debug_macro   0x00028e4e       0x10 ./Core/Src/syscalls.o
+ .debug_macro   0x00028e5e      0x18a ./Core/Src/syscalls.o
+ .debug_macro   0x00028fe8       0x16 ./Core/Src/syscalls.o
+ .debug_macro   0x00028ffe       0xce ./Core/Src/syscalls.o
+ .debug_macro   0x000290cc      0x116 ./Core/Src/sysmem.o
+ .debug_macro   0x000291e2      0x23c ./Core/Src/sysmem.o
+ .debug_macro   0x0002941e      0x1f1 ./Core/Src/system_stm32g4xx.o
+ .debug_macro   0x0002960f      0x20a ./Core/Src/tim.o
+ .debug_macro   0x00029819      0x349 ./Core/Src/uart.o
+ .debug_macro   0x00029b62      0x20a ./Core/Src/usart.o
+ .debug_macro   0x00029d6c      0x23f ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal.o
+ .debug_macro   0x00029fab      0x20e ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_adc.o
+ .debug_macro   0x0002a1b9      0x1fd ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_adc_ex.o
+ .debug_macro   0x0002a3b6      0x1f1 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_cortex.o
+ .debug_macro   0x0002a5a7      0x1f1 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_dma.o
+ .debug_macro   0x0002a798      0x1f8 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_gpio.o
+ .debug_macro   0x0002a990      0x21b ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_pwr_ex.o
+ .debug_macro   0x0002abab      0x233 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc.o
+ .debug_macro   0x0002adde      0x21b ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.o
+ .debug_macro   0x0002aff9      0x1f9 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim.o
+ .debug_macro   0x0002b1f2      0x1f7 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim_ex.o
+ .debug_macro   0x0002b3e9      0x21c ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart.o
+ .debug_macro   0x0002b605      0x1fd ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart_ex.o
 
 .debug_line     0x00000000    0x20bfb
  .debug_line    0x00000000      0xa29 ./Core/Src/adc.o
@@ -7007,40 +7005,40 @@ LOAD C:/Program Files/ST/STM32CubeIDE_2.1.1/STM32CubeIDE/plugins/com.st.stm32cub
  .debug_line    0x0001c71a     0x3707 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart.o
  .debug_line    0x0001fe21      0xdda ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart_ex.o
 
-.debug_str      0x00000000   0x115b87
- .debug_str     0x00000000   0x115b87 ./Core/Src/adc.o
+.debug_str      0x00000000   0x115bc2
+ .debug_str     0x00000000   0x115bc2 ./Core/Src/adc.o
                              0x1098d0 (size before relaxing)
- .debug_str     0x00115b87   0x10cde3 ./Core/Src/bldc_commands.o
- .debug_str     0x00115b87   0x10cf26 ./Core/Src/current_sense.o
- .debug_str     0x00115b87   0x10d217 ./Core/Src/encoder_abz.o
- .debug_str     0x00115b87   0x10c2fa ./Core/Src/filters.o
- .debug_str     0x00115b87   0x10cf97 ./Core/Src/foc_control.o
- .debug_str     0x00115b87   0x1088a8 ./Core/Src/gpio.o
- .debug_str     0x00115b87   0x10de02 ./Core/Src/main.o
- .debug_str     0x00115b87   0x10caba ./Core/Src/park_clarke.o
- .debug_str     0x00115b87     0x73ef ./Core/Src/pid_control.o
- .debug_str     0x00115b87   0x1087fe ./Core/Src/stm32g4xx_hal_msp.o
- .debug_str     0x00115b87   0x109321 ./Core/Src/stm32g4xx_it.o
- .debug_str     0x00115b87     0x9955 ./Core/Src/syscalls.o
- .debug_str     0x00115b87     0x76ff ./Core/Src/sysmem.o
- .debug_str     0x00115b87   0x10874b ./Core/Src/system_stm32g4xx.o
- .debug_str     0x00115b87   0x109945 ./Core/Src/tim.o
- .debug_str     0x00115b87   0x10c9c1 ./Core/Src/uart.o
- .debug_str     0x00115b87   0x109705 ./Core/Src/usart.o
- .debug_str     0x00115b87       0x77 ./Core/Startup/startup_stm32g474retx.o
- .debug_str     0x00115b87   0x10945d ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal.o
- .debug_str     0x00115b87   0x109778 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_adc.o
- .debug_str     0x00115b87   0x10971e ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_adc_ex.o
- .debug_str     0x00115b87   0x109119 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_cortex.o
- .debug_str     0x00115b87   0x108b25 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_dma.o
- .debug_str     0x00115b87   0x1088d6 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_gpio.o
- .debug_str     0x00115b87   0x108c39 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_pwr_ex.o
- .debug_str     0x00115b87   0x108e6a ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc.o
- .debug_str     0x00115b87   0x108e94 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.o
- .debug_str     0x00115b87   0x109c49 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim.o
- .debug_str     0x00115b87   0x1098bd ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim_ex.o
- .debug_str     0x00115b87   0x109706 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart.o
- .debug_str     0x00115b87   0x108f04 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart_ex.o
+ .debug_str     0x00115bc2   0x10ce61 ./Core/Src/bldc_commands.o
+ .debug_str     0x00115bc2   0x10cfa4 ./Core/Src/current_sense.o
+ .debug_str     0x00115bc2   0x10d295 ./Core/Src/encoder_abz.o
+ .debug_str     0x00115bc2   0x10c378 ./Core/Src/filters.o
+ .debug_str     0x00115bc2   0x10cfd2 ./Core/Src/foc_control.o
+ .debug_str     0x00115bc2   0x1088a8 ./Core/Src/gpio.o
+ .debug_str     0x00115bc2   0x10de80 ./Core/Src/main.o
+ .debug_str     0x00115bc2   0x10cb38 ./Core/Src/park_clarke.o
+ .debug_str     0x00115bc2     0x746d ./Core/Src/pid_control.o
+ .debug_str     0x00115bc2   0x1087fe ./Core/Src/stm32g4xx_hal_msp.o
+ .debug_str     0x00115bc2   0x109321 ./Core/Src/stm32g4xx_it.o
+ .debug_str     0x00115bc2     0x9955 ./Core/Src/syscalls.o
+ .debug_str     0x00115bc2     0x76ff ./Core/Src/sysmem.o
+ .debug_str     0x00115bc2   0x10874b ./Core/Src/system_stm32g4xx.o
+ .debug_str     0x00115bc2   0x109945 ./Core/Src/tim.o
+ .debug_str     0x00115bc2   0x10ca3f ./Core/Src/uart.o
+ .debug_str     0x00115bc2   0x109705 ./Core/Src/usart.o
+ .debug_str     0x00115bc2       0x77 ./Core/Startup/startup_stm32g474retx.o
+ .debug_str     0x00115bc2   0x10945d ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal.o
+ .debug_str     0x00115bc2   0x109778 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_adc.o
+ .debug_str     0x00115bc2   0x10971e ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_adc_ex.o
+ .debug_str     0x00115bc2   0x109119 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_cortex.o
+ .debug_str     0x00115bc2   0x108b25 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_dma.o
+ .debug_str     0x00115bc2   0x1088d6 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_gpio.o
+ .debug_str     0x00115bc2   0x108c39 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_pwr_ex.o
+ .debug_str     0x00115bc2   0x108e6a ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc.o
+ .debug_str     0x00115bc2   0x108e94 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_rcc_ex.o
+ .debug_str     0x00115bc2   0x109c49 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim.o
+ .debug_str     0x00115bc2   0x1098bd ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_tim_ex.o
+ .debug_str     0x00115bc2   0x109706 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart.o
+ .debug_str     0x00115bc2   0x108f04 ./Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_uart_ex.o
 
 .comment        0x00000000       0x43
  .comment       0x00000000       0x43 ./Core/Src/adc.o

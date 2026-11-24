@@ -27,25 +27,25 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   ALLOC
  11 .ARM.attributes 00000030  00000000  00000000  000121d4  2**0
                   CONTENTS, READONLY
- 12 .debug_info   0001ff28  00000000  00000000  00012204  2**0
+ 12 .debug_info   0001ff0c  00000000  00000000  00012204  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 13 .debug_abbrev 00004347  00000000  00000000  0003212c  2**0
+ 13 .debug_abbrev 00004349  00000000  00000000  00032110  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 14 .debug_aranges 000017c8  00000000  00000000  00036478  2**3
+ 14 .debug_aranges 000017c8  00000000  00000000  00036460  2**3
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 15 .debug_rnglists 0000124e  00000000  00000000  00037c40  2**0
+ 15 .debug_rnglists 0000124e  00000000  00000000  00037c28  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 16 .debug_macro  0002b7e4  00000000  00000000  00038e8e  2**0
+ 16 .debug_macro  0002b802  00000000  00000000  00038e76  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 17 .debug_line   00020bfb  00000000  00000000  00064672  2**0
+ 17 .debug_line   00020bfb  00000000  00000000  00064678  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 18 .debug_str    00115b87  00000000  00000000  0008526d  2**0
+ 18 .debug_str    00115bc2  00000000  00000000  00085273  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 19 .comment      00000043  00000000  00000000  0019adf4  2**0
+ 19 .comment      00000043  00000000  00000000  0019ae35  2**0
                   CONTENTS, READONLY
- 20 .debug_frame  00007494  00000000  00000000  0019ae38  2**2
+ 20 .debug_frame  00007494  00000000  00000000  0019ae78  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 21 .debug_line_str 0000005b  00000000  00000000  001a22cc  2**0
+ 21 .debug_line_str 0000005b  00000000  00000000  001a230c  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
 
 Disassembly of section .text:
@@ -3113,8 +3113,8 @@ float LPF_update(LPF *lp, float x)
  8001d28:	4770      	bx	lr
 
 08001d2a <foc_bldc_init>:
-#define POS_MAX_SPEED  6.0f     // rad/s limit; keep well below the voltage-limited speed
-#define POS_DEADBAND   0.003f
+FOC foc_maxon;
+FOC foc_nema17;
 
 // init command for both stepper and bldc
 
@@ -3188,12 +3188,12 @@ void foc_stepper_align(BLDCMotor *motor, EncoderABZ *enc, ParkClarke *pc, float 
  8001d9c:	f04f 527e 	mov.w	r2, #1065353216	@ 0x3f800000
  8001da0:	63da      	str	r2, [r3, #60]	@ 0x3c
 
-    // ramp the voltage so the rotor doesn't snap
-    for (int i = 1; i <= 100; i++) {
+    // ramp voltage preventing unsafe snap in to place
+    for (int i = 1; i <= foc_align_ramp_max; i++) {
  8001da2:	2301      	movs	r3, #1
  8001da4:	61fb      	str	r3, [r7, #28]
  8001da6:	e02a      	b.n	8001dfe <foc_stepper_align+0x96>
-        pc->Vd = V_align * (i / 100.0f);
+        pc->Vd = V_align * (i / (float)foc_align_ramp_max);
  8001da8:	69fb      	ldr	r3, [r7, #28]
  8001daa:	ee07 3a90 	vmov	s15, r3
  8001dae:	eef8 7ae7 	vcvt.f32.s32	s15, s15
@@ -3225,10 +3225,10 @@ void foc_stepper_align(BLDCMotor *motor, EncoderABZ *enc, ParkClarke *pc, float 
  8001dea:	68f9      	ldr	r1, [r7, #12]
  8001dec:	6978      	ldr	r0, [r7, #20]
  8001dee:	f7ff fc53 	bl	8001698 <spwm_update>
-        HAL_Delay(10);                 // ~1 s ramp
+        HAL_Delay(foc_align_ramp_rate);
  8001df2:	200a      	movs	r0, #10
  8001df4:	f001 fbd0 	bl	8003598 <HAL_Delay>
-    for (int i = 1; i <= 100; i++) {
+    for (int i = 1; i <= foc_align_ramp_max; i++) {
  8001df8:	69fb      	ldr	r3, [r7, #28]
  8001dfa:	3301      	adds	r3, #1
  8001dfc:	61fb      	str	r3, [r7, #28]
@@ -3566,7 +3566,7 @@ void stepper_position_foc(float target_pos, PID *pid_speed, FOC *foc, BLDCMotor 
  800205e:	ed97 7a07 	vldr	s14, [r7, #28]
  8002062:	ee77 7a67 	vsub.f32	s15, s14, s15
  8002066:	edc7 7a09 	vstr	s15, [r7, #36]	@ 0x24
-			if (fabsf(pos_err) < POS_DEADBAND) pos_err = 0.0f;
+			if (fabsf(pos_err) < position_deadband) pos_err = 0.0f;
  800206a:	edd7 7a09 	vldr	s15, [r7, #36]	@ 0x24
  800206e:	eef0 7ae7 	vabs.f32	s15, s15
  8002072:	ed9f 7a3c 	vldr	s14, [pc, #240]	@ 8002164 <stepper_position_foc+0x148>
@@ -3576,13 +3576,13 @@ void stepper_position_foc(float target_pos, PID *pid_speed, FOC *foc, BLDCMotor 
  8002080:	f04f 0300 	mov.w	r3, #0
  8002084:	627b      	str	r3, [r7, #36]	@ 0x24
 
-			target_speed = POS_KP * pos_err;
+			target_speed = kp_position * pos_err;
  8002086:	edd7 7a09 	vldr	s15, [r7, #36]	@ 0x24
  800208a:	ed9f 7a37 	vldr	s14, [pc, #220]	@ 8002168 <stepper_position_foc+0x14c>
  800208e:	ee67 7a87 	vmul.f32	s15, s15, s14
  8002092:	4b36      	ldr	r3, [pc, #216]	@ (800216c <stepper_position_foc+0x150>)
  8002094:	edc3 7a00 	vstr	s15, [r3]
-			if (target_speed >  POS_MAX_SPEED) target_speed =  POS_MAX_SPEED;
+			if (target_speed >  position_loop_max_speed) target_speed =  position_loop_max_speed;
  8002098:	4b34      	ldr	r3, [pc, #208]	@ (800216c <stepper_position_foc+0x150>)
  800209a:	edd3 7a00 	vldr	s15, [r3]
  800209e:	eeb1 7a08 	vmov.f32	s14, #24	@ 0x40c00000  6.0
@@ -3592,7 +3592,7 @@ void stepper_position_foc(float target_pos, PID *pid_speed, FOC *foc, BLDCMotor 
  80020ac:	4b2f      	ldr	r3, [pc, #188]	@ (800216c <stepper_position_foc+0x150>)
  80020ae:	4a30      	ldr	r2, [pc, #192]	@ (8002170 <stepper_position_foc+0x154>)
  80020b0:	601a      	str	r2, [r3, #0]
-			if (target_speed < -POS_MAX_SPEED) target_speed = -POS_MAX_SPEED;
+			if (target_speed < -position_loop_max_speed) target_speed = -position_loop_max_speed;
  80020b2:	4b2e      	ldr	r3, [pc, #184]	@ (800216c <stepper_position_foc+0x150>)
  80020b4:	edd3 7a00 	vldr	s15, [r3]
  80020b8:	eeb9 7a08 	vmov.f32	s14, #152	@ 0xc0c00000 -6.0
@@ -3668,7 +3668,7 @@ void stepper_position_foc(float target_pos, PID *pid_speed, FOC *foc, BLDCMotor 
  800215e:	bf00      	nop
  8002160:	200003d8 	.word	0x200003d8
  8002164:	3b449ba6 	.word	0x3b449ba6
- 8002168:	42c80000 	.word	0x42c80000
+ 8002168:	42480000 	.word	0x42480000
  800216c:	200003dc 	.word	0x200003dc
  8002170:	40c00000 	.word	0x40c00000
  8002174:	c0c00000 	.word	0xc0c00000

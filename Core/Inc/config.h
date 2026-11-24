@@ -37,6 +37,15 @@
 #define ki_position 0.0f
 #define kd_position 0.0f
 
+#define position_loop_max_speed  6.0f     // rad/s limit; keep well below the voltage-limited speed
+#define position_deadband   0.003f // in position loop, range integral action stops working in
+
+/* foc align parameters */
+#define foc_align_ramp_max 100 // increments of 1 to reach this number, with 1 moving at interval of foc_align_ramp_rate ms
+#define foc_align_ramp_rate 10 //ms
+#define foc_align_settle_time 500 //ms
+
+
 /* filters */
 #define PLL_WN  314.0f
 #define LP_alpha 0.07f

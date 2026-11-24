@@ -17,8 +17,6 @@
 #include "main.h"
 #include "bldc_commands.h"
 
-extern uint32_t last_foc_time;
-
 typedef struct {
 
     float FF_Vd;
