@@ -41,4 +41,6 @@ void stepper_position_foc(float target_pos, PID *pid_speed, FOC *foc, BLDCMotor 
 extern FOC foc_maxon;
 extern FOC foc_nema17;
 
+extern volatile float target_Iq_cmd;
+
 #endif /* INC_FOC_CONTROL_H_ */

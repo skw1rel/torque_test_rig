@@ -12,6 +12,8 @@
 #define foc_align_ramp_rate 10 //ms
 #define foc_align_settle_time 500 //ms
 
+volatile float target_Iq_cmd = 0.0f;
+
 FOC foc_maxon;
 FOC foc_nema17;
 
@@ -183,7 +185,7 @@ void foc_stepper(FOC *foc, BLDCMotor *motor, EncoderABZ *enc, LPF *lpf1, ParkCla
 		target_Iq = motor->Imax;
 	}
 	target_Iq += foc->FF_Iq; // add feedforward current Iq
-
+	target_Iq_cmd = target_Iq;
 	float target_Id = foc->FF_Id; // add feedforward current Id
 
 
@@ -266,7 +268,7 @@ void stepper_speed_foc(float target_speed, PID *pid_speed, FOC *foc, BLDCMotor *
 
 
 
-		target_Iq = (speed_ref, pid_speed, dt * 10, enc->angular_velocity);
+		target_Iq = PID_calc_speed(speed_ref, pid_speed, dt * 10, enc->angular_velocity);
 		pid_speed->counter = 1;
 	}
 

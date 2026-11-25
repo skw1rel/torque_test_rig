@@ -1,7 +1,7 @@
-../Core/Src/foc_control.c:20:6:foc_bldc_init	32	static
-../Core/Src/foc_control.c:27:6:foc_bldc_align	40	static
-../Core/Src/foc_control.c:51:6:foc_stepper_align	40	static
-../Core/Src/foc_control.c:88:6:foc_bldc	56	static
-../Core/Src/foc_control.c:165:6:foc_stepper	56	static
-../Core/Src/foc_control.c:249:6:stepper_speed_foc	64	static
-../Core/Src/foc_control.c:291:6:stepper_position_foc	64	static
+../Core/Src/foc_control.c:22:6:foc_bldc_init	32	static
+../Core/Src/foc_control.c:29:6:foc_bldc_align	40	static
+../Core/Src/foc_control.c:53:6:foc_stepper_align	40	static
+../Core/Src/foc_control.c:90:6:foc_bldc	56	static
+../Core/Src/foc_control.c:167:6:foc_stepper	56	static
+../Core/Src/foc_control.c:251:6:stepper_speed_foc	64	static
+../Core/Src/foc_control.c:293:6:stepper_position_foc	64	static

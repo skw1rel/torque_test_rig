@@ -9,6 +9,7 @@
 #include "uart.h"
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
 //#include "config.h"
 
 //#define UART_BUFFER_SIZE 50
@@ -21,6 +22,10 @@ volatile uint8_t command_index = 0;
 volatile int command_flag = 0;
 
 volatile float position_command = 0.0f;
+
+
+static volatile float *plot_src[UART_PLOT_CH];
+static float           plot_scale[UART_PLOT_CH];
 
 // UART callback function, form string using command sent using UART
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
@@ -45,10 +50,11 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 }
 
 // transmit random variable over uart
-void uart_print(int32_t val)
+void uart_print(int32_t val1, int32_t val2)
 {
     char buf[32];
-    int len = sprintf(buf, "%ld\r\n", (long)val);
+    int len = sprintf(buf, "%ld,%ld\r\n", (long)val1, (long)val2);
+
     HAL_UART_Transmit(&huart2, (uint8_t *)buf, len, HAL_MAX_DELAY);
 }
 
@@ -81,4 +87,37 @@ void uart_process_command(void)
         position_command = val;
         uart_print_float(val);      // echo back (optional, as value*1000)
     }
+}
+
+
+
+
+
+
+void uart_plot_register(uint8_t ch, volatile float *src, float scale)
+{
+    if (ch < UART_PLOT_CH) {
+        plot_src[ch]   = src;
+        plot_scale[ch] = scale;
+    }
+}
+
+// send one comma-separated line, one column per registered channel
+void uart_plot_send(void)
+{
+    char buf[64];
+    int len = 0;
+
+    for (uint8_t i = 0; i < UART_PLOT_CH; i++) {
+        if (plot_src[i] == NULL) continue;
+        int32_t v = (int32_t)(*plot_src[i] * plot_scale[i]);
+        int n = snprintf(buf + len, sizeof(buf) - len, "%s%ld", (len > 0) ? "," : "", (long)v);
+        if (n < 0 || n >= (int)(sizeof(buf) - len)) return;   // buffer full, drop the line
+        len += n;
+    }
+    if (len == 0) return;
+
+    buf[len++] = '\r';
+    buf[len++] = '\n';
+    HAL_UART_Transmit(&huart2, (uint8_t *)buf, len, 10);
 }

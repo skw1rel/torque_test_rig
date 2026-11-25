@@ -158,6 +158,7 @@ int main(void)
   ParkTransform_init(&pc);
 //  LPF_init(&lp1, 0.2); //0.27
   LPF_init(&lp1, LP_alpha); //0.136 previously worked at 6 rad/s
+  LPF_init(&lp2, LP_alpha);
   foc_bldc_init(&foc_nema17, FF_vd, FF_vq, FF_id, FF_iq);
 
   /* ---- align rotor to the d-axis and store the electrical offset ---- */
@@ -174,6 +175,15 @@ int main(void)
   encoder_pll_init(&AM4096Q, &pll); // sets up Phase Locked Loop for measured speed estimation
   foc_flag = 0; // interrupt flag initialisation for foc control function
 
+
+  uint32_t last_speed_change = HAL_GetTick();
+  uint8_t speed_index = 0;
+
+  float target_speeds[] = {3.0f, 6.0f, 10.0f};
+  float target_speed = 3.0f;
+//  uart_plot_register(0, &pc.Iq,                     1000.0f);  // measured Iq, mA
+//  uart_plot_register(1, &target_Iq_cmd,             1000.0f);  // target Iq, mA
+//  uart_plot_register(2, &AM4096Q.angular_velocity,   100.0f);  // speed, 0.01 rad/s
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -183,13 +193,25 @@ int main(void)
 	  /* uart, comment in/out as needed */
 	  uart_process_command();
 	  uint32_t current_time = HAL_GetTick(); // timer executes every x ms
+
+	  if (current_time - last_speed_change >= 3000)
+	     {
+	         last_speed_change += 3000;
+
+	         speed_index = (speed_index + 1) % 3;
+	         target_speed = target_speeds[speed_index];
+	     }
+
+
 	  if (current_time - last_uart_time >= uart_reading_sampling_period) {
 		  last_uart_time = current_time;
 
 	    	//encoder_update(&AM4096Q);
 
-	    	//uart_print(pc.Iq * 100);
-	    	//uart_print(AM4096Q.angular_velocity * 100);
+	    	//uart_print((uint32_t)(LPF_update(&lp1, pc.Iq * 10000)));
+	    	//uart_print((int32_t)(LPF_update(&lp2, target_Iq_cmd*10000)), (uint32_t)(LPF_update(&lp1, pc.Iq * 10000)));
+
+		  uart_print((uint32_t)LPF_update(&lp1,AM4096Q.angular_velocity * 100),0);
 	    	//uart_print_float(fabsf(cs.i_c));
 	  	  }
 
@@ -197,9 +219,10 @@ int main(void)
 	  /* control updates */
 	  if (foc_flag){
 	    	//foc_stepper(&foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, iq_target, nema17_Vnominal, dt_foc);
-	    	//stepper_speed_foc(6.0f, &pid_speed, &foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, nema17_Vnominal, dt_foc);
+	    	stepper_speed_foc(target_speed, &pid_speed, &foc_nema17, &nema17, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, nema17_Vnominal, dt_foc);
 	    	//stepper_position_foc(target_pos, &pid_speed, &foc_maxon, &maxon, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, nema17_Vnominal, dt_foc);
-	    	stepper_position_foc(position_command, &pid_speed, &foc_nema17, &nema17, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, nema17_Vnominal, dt_foc);
+
+		 // stepper_position_foc(position_command, &pid_speed, &foc_nema17, &nema17, &AM4096Q, &lp1, &pc, &cs, &pid_vd, &pid_vq, nema17_Vnominal, dt_foc);
 	    	foc_flag = 0;
 	    }
 

@@ -29,7 +29,7 @@
 
 // Speed PID constants
 #define kp_speed 0.05f
-#define ki_speed 1.0f
+#define ki_speed 1.2f
 #define kd_speed 0.0f
 
 // position PID constants
@@ -48,7 +48,7 @@
 
 /* filters */
 #define PLL_WN  314.0f
-#define LP_alpha 0.07f
+#define LP_alpha 0.2f
 
 // BLDC movement, do not need to worry about these any more i dont believe
 #define PHASE_SHIFT     (TWO_PI / 3.0f) // eg 120 degrees between phases on bldc, in radians
