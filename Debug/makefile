@@ -34,34 +34,34 @@ $(wildcard ../makefile.init) \
 $(wildcard ../makefile.targets) \
 
 
-BUILD_ARTIFACT_NAME := bldc_control
+BUILD_ARTIFACT_NAME := torque_testing_rig
 BUILD_ARTIFACT_EXTENSION := elf
 BUILD_ARTIFACT_PREFIX :=
 BUILD_ARTIFACT := $(BUILD_ARTIFACT_PREFIX)$(BUILD_ARTIFACT_NAME)$(if $(BUILD_ARTIFACT_EXTENSION),.$(BUILD_ARTIFACT_EXTENSION),)
 
 # Add inputs and outputs from these tool invocations to the build variables 
 EXECUTABLES += \
-bldc_control.elf \
+torque_testing_rig.elf \
 
 MAP_FILES += \
-bldc_control.map \
+torque_testing_rig.map \
 
 SIZE_OUTPUT += \
 default.size.stdout \
 
 OBJDUMP_LIST += \
-bldc_control.list \
+torque_testing_rig.list \
 
 
 # All Target
 all: main-build
 
 # Main-build Target
-main-build: bldc_control.elf secondary-outputs
+main-build: torque_testing_rig.elf secondary-outputs
 
 # Tool invocations
-bldc_control.elf bldc_control.map: $(OBJS) $(USER_OBJS) C:\Users\KW1\Documents\projects\bldc_control\STM32G474RETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "bldc_control.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\KW1\Documents\projects\bldc_control\STM32G474RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="bldc_control.map" -Wl,--gc-sections -static -u_printf_float --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+torque_testing_rig.elf torque_testing_rig.map: $(OBJS) $(USER_OBJS) C:\Users\KW1\STM32CubeIDE\workspace_2.1.1\torque_testing_rig\STM32G474RETX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "torque_testing_rig.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\KW1\STM32CubeIDE\workspace_2.1.1\torque_testing_rig\STM32G474RETX_FLASH.ld" --specs=nosys.specs -Wl,-Map="torque_testing_rig.map" -Wl,--gc-sections -static -u_printf_float --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 
@@ -70,14 +70,14 @@ default.size.stdout: $(EXECUTABLES) makefile objects.list $(OPTIONAL_TOOL_DEPS)
 	@echo 'Finished building: $@'
 	@echo ' '
 
-bldc_control.list: $(EXECUTABLES) makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-objdump -h -S $(EXECUTABLES) > "bldc_control.list"
+torque_testing_rig.list: $(EXECUTABLES) makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-objdump -h -S $(EXECUTABLES) > "torque_testing_rig.list"
 	@echo 'Finished building: $@'
 	@echo ' '
 
 # Other Targets
 clean:
-	-$(RM) bldc_control.elf bldc_control.list bldc_control.map default.size.stdout
+	-$(RM) default.size.stdout torque_testing_rig.elf torque_testing_rig.list torque_testing_rig.map
 	-@echo ' '
 
 secondary-outputs: $(SIZE_OUTPUT) $(OBJDUMP_LIST)

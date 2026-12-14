@@ -28,8 +28,8 @@
 /* cascaded loop parameters */
 
 // Speed PID constants
-#define kp_speed 0.05f
-#define ki_speed 1.2f
+#define kp_speed 0.04f // 0.05
+#define ki_speed 1.3f // 1.2, 1.7 worked well //// 2.5
 #define kd_speed 0.0f
 
 // position PID constants

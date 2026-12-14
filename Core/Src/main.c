@@ -19,6 +19,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "adc.h"
+#include "dma.h"
 #include "tim.h"
 #include "usart.h"
 #include "gpio.h"
@@ -32,6 +33,7 @@
 #include "uart.h"
 #include "encoder_abz.h"
 #include "foc_control.h"
+#include "magtrol.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -106,13 +108,39 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
+  MX_DMA_Init();
   MX_TIM1_Init();
   MX_TIM3_Init();
   MX_ADC1_Init();
   MX_ADC2_Init();
   MX_USART2_UART_Init();
   MX_TIM2_Init();
+  MX_ADC3_Init();
+  MX_TIM8_Init();
   /* USER CODE BEGIN 2 */
+
+
+
+
+  /* MAGTROL INIT */
+
+  HAL_ADCEx_Calibration_Start(&hadc3, ADC_SINGLE_ENDED);
+  HAL_ADC_Start_DMA(&hadc3, (uint32_t *)&adc3_raw, 1);
+  __HAL_DMA_DISABLE_IT(hadc3.DMA_Handle, DMA_IT_TC | DMA_IT_HT);
+  HAL_Delay(6000);   // sensor outputs zero for ~5.5 s after power-up
+
+  float sum = 0.0f;
+  for (int i = 0; i < 200; i++) { sum += read_torque_nm(); HAL_Delay(5); }
+  torque_offset = sum / 200.0f;
+
+  /* MOSFET PWM INIT */
+
+  HAL_TIM_PWM_Start(&htim8, TIM_CHANNEL_1);
+  __HAL_TIM_SET_COMPARE(&htim8, TIM_CHANNEL_1, 4250); //4250 50%
+
+
+
+
   /* ---- motor / driver init ---- */
 //  bldc_init(&maxon, maxon_npp, maxon_inductance, maxon_phase_resistance, maxon_Vnominal, maxon_Imax,
 //            &htim1, &htim3, TIM_CHANNEL_1, TIM_CHANNEL_2, TIM_CHANNEL_3,
@@ -179,8 +207,8 @@ int main(void)
   uint32_t last_speed_change = HAL_GetTick();
   uint8_t speed_index = 0;
 
-  float target_speeds[] = {3.0f, 6.0f, 10.0f};
-  float target_speed = 3.0f;
+  float target_speeds[] = {3.0f, 6.0f, 35.0f};
+  float target_speed = 4.5f;
 //  uart_plot_register(0, &pc.Iq,                     1000.0f);  // measured Iq, mA
 //  uart_plot_register(1, &target_Iq_cmd,             1000.0f);  // target Iq, mA
 //  uart_plot_register(2, &AM4096Q.angular_velocity,   100.0f);  // speed, 0.01 rad/s
@@ -194,13 +222,13 @@ int main(void)
 	  uart_process_command();
 	  uint32_t current_time = HAL_GetTick(); // timer executes every x ms
 
-	  if (current_time - last_speed_change >= 3000)
-	     {
-	         last_speed_change += 3000;
-
-	         speed_index = (speed_index + 1) % 3;
-	         target_speed = target_speeds[speed_index];
-	     }
+//	  if (current_time - last_speed_change >= 5000)
+//	     {
+//	         last_speed_change += 5000;
+//
+//	         speed_index = (speed_index + 1) % 3;
+//	         target_speed = target_speeds[speed_index];
+//	     }
 
 
 	  if (current_time - last_uart_time >= uart_reading_sampling_period) {
@@ -210,7 +238,7 @@ int main(void)
 
 	    	//uart_print((uint32_t)(LPF_update(&lp1, pc.Iq * 10000)));
 	    	//uart_print((int32_t)(LPF_update(&lp2, target_Iq_cmd*10000)), (uint32_t)(LPF_update(&lp1, pc.Iq * 10000)));
-
+		  torque_nm = read_torque_nm() - torque_offset;
 		  uart_print((uint32_t)LPF_update(&lp1,AM4096Q.angular_velocity * 100),0);
 	    	//uart_print_float(fabsf(cs.i_c));
 	  	  }

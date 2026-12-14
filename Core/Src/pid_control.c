@@ -12,6 +12,8 @@
 #define SPEED_I_FRAC  0.5f
 #define SPEED_I_LEAK   0.05f    // s, how quickly the integral drains outside the window
 
+#define PID_SPEED_MODE 1
+
 PID pid;
 PID pid_vd;
 PID pid_vq;
@@ -66,11 +68,33 @@ float PID_calc_speed(float target, PID *pid, float dt, float measurement)
     float error = target - measurement;
     float P = pid->Kp * error;
 
-    if (fabsf(error) < SPEED_I_SEP) {
-        pid->integral += error * dt;                       // normal integration
+#if SPEED_PID_MODE == 0
+    // plain PI: always integrates, output clamp only, no anti-windup
+    pid->integral += error * dt;
+    float output = P + pid->Ki * pid->integral;
+    if      (output > pid->out_max) output = pid->out_max;
+    else if (output < pid->out_min) output = pid->out_min;
+    return output;
+
+#elif SPEED_PID_MODE == 1
+    // conditional integration: stop integrating only while saturated and still pushing into the limit
+    float integral_new = pid->integral + error * dt;
+    float output = P + pid->Ki * integral_new;
+    if (output > pid->out_max) {
+        output = pid->out_max;
+        if (error < 0.0f) pid->integral = integral_new;
+    } else if (output < pid->out_min) {
+        output = pid->out_min;
+        if (error > 0.0f) pid->integral = integral_new;
     } else {
-        pid->integral -= pid->integral * (dt / SPEED_I_LEAK);   // bleed it off, don't freeze it
+        pid->integral = integral_new;
     }
+    return output;
+
+#else
+    // old version: separation window + leak + integral clamp
+    if (fabsf(error) < SPEED_I_SEP) pid->integral += error * dt;
+    else                            pid->integral -= pid->integral * (dt / SPEED_I_LEAK);
 
     float I_max = SPEED_I_FRAC * pid->out_max;
     float I = pid->Ki * pid->integral;
@@ -81,6 +105,8 @@ float PID_calc_speed(float target, PID *pid, float dt, float measurement)
     if      (output > pid->out_max) output = pid->out_max;
     else if (output < pid->out_min) output = pid->out_min;
     return output;
+#endif
+
 }
 
 float PID_calc(float target, PID *pid, float dt, float measurement)
