@@ -34,11 +34,11 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
  ../Core/Inc/adc.h ../Core/Inc/main.h ../Core/Inc/dma.h ../Core/Inc/tim.h \
  ../Core/Inc/usart.h ../Core/Inc/gpio.h ../Core/Inc/bldc_commands.h \
  ../Core/Inc/config.h ../Core/Inc/current_sense.h ../Core/Inc/uart.h \
- ../Core/Inc/config.h ../Core/Inc/encoder_abz.h ../Core/Inc/filters.h \
+ ../Core/Inc/PID_control.h ../Core/Inc/bldc_commands.h \
+ ../Core/Inc/encoder_abz.h ../Core/Inc/filters.h ../Core/Inc/config.h \
  ../Core/Inc/foc_control.h ../Core/Inc/encoder_abz.h \
  ../Core/Inc/pid_control.h ../Core/Inc/current_sense.h \
- ../Core/Inc/park_clarke.h ../Core/Inc/bldc_commands.h \
- ../Core/Inc/magtrol.h
+ ../Core/Inc/park_clarke.h ../Core/Inc/magtrol.h
 ../Core/Inc/main.h:
 ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h:
 ../Core/Inc/stm32g4xx_hal_conf.h:
@@ -82,13 +82,14 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
 ../Core/Inc/config.h:
 ../Core/Inc/current_sense.h:
 ../Core/Inc/uart.h:
-../Core/Inc/config.h:
+../Core/Inc/PID_control.h:
+../Core/Inc/bldc_commands.h:
 ../Core/Inc/encoder_abz.h:
 ../Core/Inc/filters.h:
+../Core/Inc/config.h:
 ../Core/Inc/foc_control.h:
 ../Core/Inc/encoder_abz.h:
 ../Core/Inc/pid_control.h:
 ../Core/Inc/current_sense.h:
 ../Core/Inc/park_clarke.h:
-../Core/Inc/bldc_commands.h:
 ../Core/Inc/magtrol.h:

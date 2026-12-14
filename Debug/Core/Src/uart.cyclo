@@ -1,6 +1,11 @@
-../Core/Src/uart.c:31:6:HAL_UART_RxCpltCallback	4
-../Core/Src/uart.c:53:6:uart_print	1
-../Core/Src/uart.c:61:6:uart_print_float	1
-../Core/Src/uart.c:70:6:uart_process_command	3
-../Core/Src/uart.c:97:6:uart_plot_register	2
-../Core/Src/uart.c:106:6:uart_plot_send	7
+../Core/Src/uart.c:37:6:HAL_UART_RxCpltCallback	4
+../Core/Src/uart.c:54:6:uart_print	1
+../Core/Src/uart.c:62:6:uart_print_float	1
+../Core/Src/uart.c:69:13:uart_puts	1
+../Core/Src/uart.c:75:6:uart_plot_register	2
+../Core/Src/uart.c:83:6:uart_plot_send	7
+../Core/Src/uart.c:103:13:speed_pid_set	3
+../Core/Src/uart.c:110:13:pid_clear	1
+../Core/Src/uart.c:117:13:set_brake	3
+../Core/Src/uart.c:126:13:handle_command	22
+../Core/Src/uart.c:204:6:uart_process_command	5

@@ -136,7 +136,7 @@ int main(void)
   /* MOSFET PWM INIT */
 
   HAL_TIM_PWM_Start(&htim8, TIM_CHANNEL_1);
-  __HAL_TIM_SET_COMPARE(&htim8, TIM_CHANNEL_1, 4250); //4250 50%
+  __HAL_TIM_SET_COMPARE(&htim8, TIM_CHANNEL_1, 0); //4250 = 50%
 
 
 
@@ -207,8 +207,6 @@ int main(void)
   uint32_t last_speed_change = HAL_GetTick();
   uint8_t speed_index = 0;
 
-  float target_speeds[] = {3.0f, 6.0f, 35.0f};
-  float target_speed = 4.5f;
 //  uart_plot_register(0, &pc.Iq,                     1000.0f);  // measured Iq, mA
 //  uart_plot_register(1, &target_Iq_cmd,             1000.0f);  // target Iq, mA
 //  uart_plot_register(2, &AM4096Q.angular_velocity,   100.0f);  // speed, 0.01 rad/s
@@ -218,31 +216,32 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  /* uart, comment in/out as needed */
+	  /* uart */
 	  uart_process_command();
-	  uint32_t current_time = HAL_GetTick(); // timer executes every x ms
-
-//	  if (current_time - last_speed_change >= 5000)
-//	     {
-//	         last_speed_change += 5000;
-//
-//	         speed_index = (speed_index + 1) % 3;
-//	         target_speed = target_speeds[speed_index];
-//	     }
 
 
-	  if (current_time - last_uart_time >= uart_reading_sampling_period) {
-		  last_uart_time = current_time;
+	  if (magtrol_flag) {
+		  uint32_t current_time = HAL_GetTick(); // timer executes every x ms
+
+		  if (current_time - last_uart_time >= uart_reading_sampling_period) {
+			  last_uart_time = current_time;
 
 	    	//encoder_update(&AM4096Q);
 
 	    	//uart_print((uint32_t)(LPF_update(&lp1, pc.Iq * 10000)));
 	    	//uart_print((int32_t)(LPF_update(&lp2, target_Iq_cmd*10000)), (uint32_t)(LPF_update(&lp1, pc.Iq * 10000)));
-		  torque_nm = read_torque_nm() - torque_offset;
-		  uart_print((uint32_t)LPF_update(&lp1,AM4096Q.angular_velocity * 100),0);
+			  torque_nm = read_torque_nm() - torque_offset;
+			  uart_print(torque_nm * 100000,0);
+		  //uart_print((uint32_t)LPF_update(&lp1,AM4096Q.angular_velocity * 100),0);
 	    	//uart_print_float(fabsf(cs.i_c));
 	  	  }
+	  }
 
+
+	  if (brake_flag) {
+		  __HAL_TIM_SET_COMPARE(&htim8, TIM_CHANNEL_1, tim8_arr * (brake_pwm / 100)); // change duty cycle based on uart command
+		  brake_flag = 0;
+	  }
 
 	  /* control updates */
 	  if (foc_flag){

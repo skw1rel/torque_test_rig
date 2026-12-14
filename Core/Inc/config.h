@@ -74,7 +74,8 @@
 #define UART_BUFFER_SIZE 50
 #define uart_reading_sampling_period 50 // period in ms
 
-
+// Brake parameters
+#define tim8_arr 8499
 
 
 

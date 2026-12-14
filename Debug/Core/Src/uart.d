@@ -1,4 +1,5 @@
-Core/Src/uart.o: ../Core/Src/uart.c ../Core/Inc/uart.h ../Core/Inc/main.h \
+Core/Src/uart.o: ../Core/Src/uart.c ../Core/Inc/uart.h \
+ ../Core/Inc/PID_control.h ../Core/Inc/bldc_commands.h ../Core/Inc/main.h \
  ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h \
  ../Core/Inc/stm32g4xx_hal_conf.h \
  ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_rcc.h \
@@ -31,8 +32,11 @@ Core/Src/uart.o: ../Core/Src/uart.c ../Core/Inc/uart.h ../Core/Inc/main.h \
  ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h \
  ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h \
  ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h \
- ../Core/Inc/config.h
+ ../Core/Inc/tim.h ../Core/Inc/bldc_commands.h ../Core/Inc/encoder_abz.h \
+ ../Core/Inc/filters.h ../Core/Inc/config.h
 ../Core/Inc/uart.h:
+../Core/Inc/PID_control.h:
+../Core/Inc/bldc_commands.h:
 ../Core/Inc/main.h:
 ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h:
 ../Core/Inc/stm32g4xx_hal_conf.h:
@@ -66,4 +70,8 @@ Core/Src/uart.o: ../Core/Src/uart.c ../Core/Inc/uart.h ../Core/Inc/main.h \
 ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_tim_ex.h:
 ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h:
 ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h:
+../Core/Inc/tim.h:
+../Core/Inc/bldc_commands.h:
+../Core/Inc/encoder_abz.h:
+../Core/Inc/filters.h:
 ../Core/Inc/config.h:

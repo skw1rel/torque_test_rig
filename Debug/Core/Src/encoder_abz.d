@@ -33,7 +33,7 @@ Core/Src/encoder_abz.o: ../Core/Src/encoder_abz.c \
  ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h \
  ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h \
  ../Core/Inc/filters.h ../Core/Inc/config.h ../Core/Inc/uart.h \
- ../Core/Inc/main.h
+ ../Core/Inc/PID_control.h ../Core/Inc/bldc_commands.h ../Core/Inc/main.h
 ../Core/Inc/encoder_abz.h:
 ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h:
 ../Core/Inc/stm32g4xx_hal_conf.h:
@@ -70,4 +70,6 @@ Core/Src/encoder_abz.o: ../Core/Src/encoder_abz.c \
 ../Core/Inc/filters.h:
 ../Core/Inc/config.h:
 ../Core/Inc/uart.h:
+../Core/Inc/PID_control.h:
+../Core/Inc/bldc_commands.h:
 ../Core/Inc/main.h:
