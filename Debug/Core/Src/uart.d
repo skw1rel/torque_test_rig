@@ -33,7 +33,8 @@ Core/Src/uart.o: ../Core/Src/uart.c ../Core/Inc/uart.h \
  ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart.h \
  ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal_uart_ex.h \
  ../Core/Inc/tim.h ../Core/Inc/bldc_commands.h ../Core/Inc/encoder_abz.h \
- ../Core/Inc/filters.h ../Core/Inc/config.h
+ ../Core/Inc/filters.h ../Core/Inc/config.h \
+ ../Core/Inc/StepDir_commands.h ../Core/Inc/tim.h
 ../Core/Inc/uart.h:
 ../Core/Inc/PID_control.h:
 ../Core/Inc/bldc_commands.h:
@@ -75,3 +76,5 @@ Core/Src/uart.o: ../Core/Src/uart.c ../Core/Inc/uart.h \
 ../Core/Inc/encoder_abz.h:
 ../Core/Inc/filters.h:
 ../Core/Inc/config.h:
+../Core/Inc/StepDir_commands.h:
+../Core/Inc/tim.h:

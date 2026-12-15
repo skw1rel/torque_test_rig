@@ -10,6 +10,7 @@
 #include "tim.h"                // htim8 (brake)
 #include "bldc_commands.h"      // bldc_start, bldc_stop, nema17
 #include "encoder_abz.h"        // AM4096Q, pll
+#include "StepDir_commands.h"
 // #include "pid.h"             // whichever header defines PID
 
 extern UART_HandleTypeDef huart2;
@@ -182,8 +183,24 @@ static void handle_command(char *line)
             uart_puts("magtrol off\r\n");
         }
         else {
-            uart_puts("ERROR magtrol start/stop\r\n");
+            uart_puts("ERROR magtrol start/stop \r\n");
         }
+    }
+    else if (strcmp(cmd,"stepdir") == 0 && a1){
+    	if (strcmp(a1, "start") == 0){
+    		StepDir_start(&DRV8849);
+            uart_puts("step/dir started \r\n");
+    	}
+    	else if (strcmp(a1, "stop") == 0){
+    		StepDir_stop(&DRV8849);
+            uart_puts("step/dir stopped \r\n");
+    	}
+    	else{
+    		float arr_received = strtof(a1, NULL);
+    		StepDir_speed(&DRV8849, (uint32_t)arr_received);
+            snprintf(msg, sizeof(msg), "arr = %ld \r\n", (long)arr_received);
+            uart_puts(msg);
+    	}
     }
     else if (strcmp(cmd, "help") == 0) {
         uart_puts("command  	   ||  explanation \r\n");

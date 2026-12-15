@@ -1,0 +1,4 @@
+../Core/Src/StepDir_commands.c:32:6:StepDir_init	2
+../Core/Src/StepDir_commands.c:59:6:StepDir_speed	7
+../Core/Src/StepDir_commands.c:92:6:StepDir_start	2
+../Core/Src/StepDir_commands.c:101:6:StepDir_stop	1

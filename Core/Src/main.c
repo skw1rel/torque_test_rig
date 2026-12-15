@@ -34,6 +34,7 @@
 #include "encoder_abz.h"
 #include "foc_control.h"
 #include "magtrol.h"
+#include "StepDir_commands.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -117,6 +118,7 @@ int main(void)
   MX_TIM2_Init();
   MX_ADC3_Init();
   MX_TIM8_Init();
+  MX_TIM20_Init();
   /* USER CODE BEGIN 2 */
 
 
@@ -148,6 +150,9 @@ int main(void)
   bldc_init(&nema17, nema17_npp, nema17_inductance, nema17_phase_resistance, nema17_Vnominal, nema17_Imax,
             &htim1, &htim3, TIM_CHANNEL_1, TIM_CHANNEL_2, TIM_CHANNEL_3,
             GPIOA, GPIO_PIN_5 | GPIO_PIN_6 | GPIO_PIN_7);
+
+  StepDir_init(&DRV8849, &htim20, TIM_CHANNEL_1,
+                    GPIOB, GPIO_PIN_1, GPIOB, GPIO_PIN_11);
 
   /* ---- ADC ---- */
   HAL_ADCEx_Calibration_Start(&hadc1, ADC_SINGLE_ENDED);

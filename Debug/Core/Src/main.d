@@ -38,7 +38,8 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
  ../Core/Inc/encoder_abz.h ../Core/Inc/filters.h ../Core/Inc/config.h \
  ../Core/Inc/foc_control.h ../Core/Inc/encoder_abz.h \
  ../Core/Inc/pid_control.h ../Core/Inc/current_sense.h \
- ../Core/Inc/park_clarke.h ../Core/Inc/magtrol.h
+ ../Core/Inc/park_clarke.h ../Core/Inc/magtrol.h \
+ ../Core/Inc/StepDir_commands.h ../Core/Inc/tim.h
 ../Core/Inc/main.h:
 ../Drivers/STM32G4xx_HAL_Driver/Inc/stm32g4xx_hal.h:
 ../Core/Inc/stm32g4xx_hal_conf.h:
@@ -93,3 +94,5 @@ Core/Src/main.o: ../Core/Src/main.c ../Core/Inc/main.h \
 ../Core/Inc/current_sense.h:
 ../Core/Inc/park_clarke.h:
 ../Core/Inc/magtrol.h:
+../Core/Inc/StepDir_commands.h:
+../Core/Inc/tim.h:

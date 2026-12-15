@@ -1,3 +1,4 @@
+"./Core/Src/StepDir_commands.o"
 "./Core/Src/adc.o"
 "./Core/Src/bldc_commands.o"
 "./Core/Src/current_sense.o"
